@@ -69,13 +69,13 @@ export const reviews = [
 /** Event-format cards. `type` preselects the request form. The wedding card uses a lake photo until the
  *  team supplies a wedding shot. */
 export const formats: { type: EventType; title: string; body: string; image: string }[] = [
-  { type: 'Corporate Retreat', title: 'Corporate Retreats', body: 'The team connects with no one watching.', image: '/images/b2b/corporate-retreats.webp' },
+  { type: 'Corporate Retreat', title: 'Corporate Retreats', body: 'The team connects with no one watching.', image: '/images/sandhills/events/corporate-cornhole.webp' },
   { type: 'Wedding', title: 'Weddings', body: 'Say your vows by the water. Celebrate under the stars.', image: '/images/sandhills/events/wedding-lake-ceremony.webp' },
-  { type: 'Family Reunion', title: 'Family Reunions', body: 'Every generation, finally under one roof.', image: '/images/b2b/family-reunions.webp' },
+  { type: 'Family Reunion', title: 'Family Reunions', body: 'Every generation, finally under one roof.', image: '/images/sandhills/events/family-reunion-fire.webp' },
   { type: 'Wellness or Faith Retreat', title: 'Wellness & Faith Retreats', body: 'Space to slow down, with nothing pulling you back.', image: '/images/b2b/wellness-retreats.webp' },
-  { type: 'Birthday', title: 'Birthday Weekends', body: 'Your celebration. Your timeline.', image: '/images/sandhills/events/deck-celebration.webp' },
-  { type: 'Bachelor or Bachelorette', title: 'Bachelor & Bachelorette', body: 'Your crew, your rules, complete privacy.', image: '/images/b2b/bachelor-bachelorette.webp' },
-  { type: 'Private Celebration', title: 'Private Celebrations', body: 'Enjoy the moment without sharing the space.', image: '/images/b2b/private-celebrations.webp' },
+  { type: 'Birthday', title: 'Birthday Weekends', body: 'Your celebration. Your timeline.', image: '/images/sandhills/events/birthday-deck-cake.webp' },
+  { type: 'Bachelor or Bachelorette', title: 'Bachelor & Bachelorette', body: 'Your crew, your rules, complete privacy.', image: '/images/sandhills/events/bachelor-lake.webp' },
+  { type: 'Private Celebration', title: 'Private Celebrations', body: 'Enjoy the moment without sharing the space.', image: '/images/sandhills/events/deck-celebration.webp' },
 ];
 
 /**
@@ -100,21 +100,21 @@ export const MAP_CROP = { x0: 30, y0: 38, x1: 86, y1: 100 };
 
 export const activities = [
   { image: '/images/sandhills/events/lake-sunset-dock.webp', title: 'The Lake', body: '18 acres for swimming, fishing, kayaks, paddleboards and water bikes.', size: 'wide', soon: false },
+  { image: '', title: 'The Big Deck', body: 'A large deck for dinners, toasts and late evenings, opening soon.', size: '', soon: true },
+  { image: '', title: 'The Stage', body: 'An outdoor stage for ceremonies, speeches and live music.', size: '', soon: true },
   { image: '/images/sandhills/events/fields-volley-golden.webp', title: 'Fields & Games', body: 'Beach volleyball, beach soccer, beach tennis, badminton, table tennis and cornhole.', size: '', soon: false },
   { image: '/images/sandhills/events/water-bikes.webp', title: 'Water Bikes & Paddleboards', body: 'Out on the lake at golden hour, no experience needed.', size: '', soon: false },
   { image: '/images/experience/01-sauna.webp', title: 'Wood-Fired Sauna & Cold Plunge', body: 'Heated to 194°F, right on the water. Take turns in groups of six, then cool off in the lake.', size: 'wide', soon: false },
+  { image: '/images/sandhills/events/firepit-villa.webp', title: 'Firepit Evenings', body: 'BBQ on the grill deck, a fire, and the night sky.', size: 'wide', soon: false },
   { image: '/images/sandhills/twelve_miles.webp', title: 'Trails & E-Bikes', body: '12 miles of trails through the forest.', size: '', soon: false },
   { image: '/images/experience/honey-from-the-land.webp', title: 'Hive Walks', body: 'Meet our bees and taste the honey from our own hives. By prior notice.', size: '', soon: false },
-  { image: '/images/sandhills/fire_pit2.webp', title: 'Firepit Evenings', body: 'BBQ on the grill deck, a fire, and the night sky.', size: 'wide', soon: false },
-  { image: '', title: 'The Big Deck', body: 'A large deck for dinners, toasts and late evenings, opening soon.', size: '', soon: true },
-  { image: '', title: 'The Stage', body: 'An outdoor stage for ceremonies, speeches and live music.', size: '', soon: true },
 ] as const;
 
 export const villaGallery = [
   { image: '/images/sandhills/events/villa-golden-hour.webp', alt: 'A Forest Villa at golden hour with its firepit' },
   { image: '/images/sandhills/events/villa-bedroom.webp', alt: 'King bed with Brooklinen linens' },
   { image: '/images/sandhills/events/villa-kitchen.webp', alt: 'Kitchen with island seating' },
-  { image: '/images/sandhills/events/villa-deck-lake.webp', alt: 'Private deck looking through the pines to the lake' },
+  { image: '/images/sandhills/events/villa-deck.webp', alt: 'Private deck with a table for two, the lake through the pines' },
   { image: '/images/sandhills/events/villa-bath.webp', alt: 'Bathroom with a lit mirror' },
 ] as const;
 
