@@ -70,10 +70,10 @@ export const reviews = [
  *  team supplies a wedding shot. */
 export const formats: { type: EventType; title: string; body: string; image: string }[] = [
   { type: 'Corporate Retreat', title: 'Corporate Retreats', body: 'The team connects with no one watching.', image: '/images/b2b/corporate-retreats.webp' },
-  { type: 'Wedding', title: 'Weddings', body: 'Say your vows by the water. Celebrate under the stars.', image: '/images/sandhills/Guided_sunrise_paddle.webp' },
+  { type: 'Wedding', title: 'Weddings', body: 'Say your vows by the water. Celebrate under the stars.', image: '/images/sandhills/events/wedding-lake-ceremony.webp' },
   { type: 'Family Reunion', title: 'Family Reunions', body: 'Every generation, finally under one roof.', image: '/images/b2b/family-reunions.webp' },
   { type: 'Wellness or Faith Retreat', title: 'Wellness & Faith Retreats', body: 'Space to slow down, with nothing pulling you back.', image: '/images/b2b/wellness-retreats.webp' },
-  { type: 'Birthday', title: 'Birthday Weekends', body: 'Your celebration. Your timeline.', image: '/images/sandhills/events/villa-deck.webp' },
+  { type: 'Birthday', title: 'Birthday Weekends', body: 'Your celebration. Your timeline.', image: '/images/sandhills/events/deck-celebration.webp' },
   { type: 'Bachelor or Bachelorette', title: 'Bachelor & Bachelorette', body: 'Your crew, your rules, complete privacy.', image: '/images/b2b/bachelor-bachelorette.webp' },
   { type: 'Private Celebration', title: 'Private Celebrations', body: 'Enjoy the moment without sharing the space.', image: '/images/b2b/private-celebrations.webp' },
 ];
@@ -100,7 +100,7 @@ export const MAP_CROP = { x0: 30, y0: 38, x1: 86, y1: 100 };
 
 export const activities = [
   { image: '/images/sandhills/events/lake-sunset-dock.webp', title: 'The Lake', body: '18 acres for swimming, fishing, kayaks, paddleboards and water bikes.', size: 'wide', soon: false },
-  { image: '/images/sandhills/events/fields-volley.webp', title: 'Fields & Games', body: 'Beach volleyball, beach soccer, beach tennis, badminton, table tennis and cornhole.', size: '', soon: false },
+  { image: '/images/sandhills/events/fields-volley-golden.webp', title: 'Fields & Games', body: 'Beach volleyball, beach soccer, beach tennis, badminton, table tennis and cornhole.', size: '', soon: false },
   { image: '/images/sandhills/events/water-bikes.webp', title: 'Water Bikes & Paddleboards', body: 'Out on the lake at golden hour, no experience needed.', size: '', soon: false },
   { image: '/images/experience/01-sauna.webp', title: 'Wood-Fired Sauna & Cold Plunge', body: 'Heated to 194°F, right on the water. Take turns in groups of six, then cool off in the lake.', size: 'wide', soon: false },
   { image: '/images/sandhills/twelve_miles.webp', title: 'Trails & E-Bikes', body: '12 miles of trails through the forest.', size: '', soon: false },
