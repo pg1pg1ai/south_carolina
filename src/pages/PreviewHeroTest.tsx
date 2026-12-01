@@ -10,6 +10,7 @@ const OPTIONS: Record<string, { label: string; desktop: string; mobile: string; 
   c: { label: 'C · Sauna & dock', desktop: '/images/sandhills/hero-test/c-desktop.webp', mobile: '/images/sandhills/hero-test/c-mobile.webp', position: '50% 55%' },
   d: { label: 'D · Cabins with people', desktop: '/images/sandhills/hero-test/d-desktop.webp', mobile: '/images/sandhills/hero-test/d-mobile.webp', position: '50% 60%', scrim: true },
   e: { label: 'E · Cabins, no people', desktop: '/images/sandhills/hero-test/e-desktop.webp', mobile: '/images/sandhills/hero-test/e-mobile.webp', position: '50% 60%', scrim: true },
+  f: { label: 'F · D at golden hour', desktop: '/images/sandhills/hero-test/f-desktop.webp', mobile: '/images/sandhills/hero-test/f-mobile.webp', position: '50% 60%', scrim: true },
 };
 
 export default function PreviewHeroTest() {
