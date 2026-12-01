@@ -103,7 +103,7 @@ interface Props {
   primaryCta: { label: string; href: string };
   secondaryCta: { label: string; href: string };
   /** Preview only (/preview/hero/:id): swap the top photo without touching the live homepage. */
-  heroImage?: { desktop: string; mobile: string; position?: string };
+  heroImage?: { desktop: string; mobile: string; position?: string; scrim?: boolean };
 }
 
 export default function HeroImmersive({ primaryCta, secondaryCta, heroImage }: Props) {
@@ -228,6 +228,7 @@ export default function HeroImmersive({ primaryCta, secondaryCta, heroImage }: P
                 />
               </picture>
             </div>
+            {heroImage?.scrim && <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(8,10,8,.55) 0%, rgba(8,10,8,.18) 16%, rgba(8,10,8,0) 30%)' }} />}
           </div>
 
           {/* Blur panel */}

@@ -4,10 +4,12 @@ import SandhillsLanding from './SandhillsLanding';
 
 // Unlinked A/B/C preview: the full homepage with one of three candidate hero photos.
 // Not in any nav or sitemap, noindex. Delete once the team has picked a photo.
-const OPTIONS: Record<string, { label: string; desktop: string; mobile: string; position: string }> = {
+const OPTIONS: Record<string, { label: string; desktop: string; mobile: string; position: string; scrim?: boolean }> = {
   a: { label: 'A · Two cabins & lake', desktop: '/images/sandhills/hero-test/a-desktop.webp', mobile: '/images/sandhills/hero-test/a-mobile.webp', position: '50% 60%' },
   b: { label: 'B · Cabin deck at sunset', desktop: '/images/sandhills/hero-test/b-desktop.webp', mobile: '/images/sandhills/hero-test/b-mobile.webp', position: '50% 60%' },
   c: { label: 'C · Sauna & dock', desktop: '/images/sandhills/hero-test/c-desktop.webp', mobile: '/images/sandhills/hero-test/c-mobile.webp', position: '50% 55%' },
+  d: { label: 'D · Cabins with people', desktop: '/images/sandhills/hero-test/d-desktop.webp', mobile: '/images/sandhills/hero-test/d-mobile.webp', position: '50% 60%', scrim: true },
+  e: { label: 'E · Cabins, no people', desktop: '/images/sandhills/hero-test/e-desktop.webp', mobile: '/images/sandhills/hero-test/e-mobile.webp', position: '50% 60%', scrim: true },
 };
 
 export default function PreviewHeroTest() {
