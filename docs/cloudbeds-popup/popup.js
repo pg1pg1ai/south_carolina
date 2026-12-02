@@ -14,9 +14,9 @@
      The WhatsApp text uses \u2019 (curly apostrophe) and \u2014 (em dash)
      this file stays plain ASCII while still rendering correct typography. */
   var COPY = {
-    eyebrow: 'Special stay offer',
-    title: 'Your Farm Basket is On Us',
-    body: 'Book a 2-night stay at Horizons Sandhills and enjoy a complimentary basket of fresh farm products during your stay.',
+    eyebrow: 'Holiday special offer',
+    title: 'A Christmas Gift, On Us',
+    body: 'Book a stay of 2 nights or more for Christmas or New Year\u2019s and receive a special Christmas Gift filled with festive treats and holiday favorites.',
     cta: 'Book your stay',
     whatsapp: 'Message us on WhatsApp',
     closeLabel: 'Close offer'
@@ -27,18 +27,18 @@
      without a figure (header block not re-pasted, or img stripped by the
      dashboard), this builds one. Absolute URL is required -- this runs on
      us2.cloudbeds.com, so a relative path would resolve against Cloudbeds. */
-  var PHOTO_URL = 'https://sandhills.gohorizons.com/images/sandhills/farm-basket.webp';
-  var PHOTO_ALT = 'A wicker basket on the lawn holding red wine, peaches, grapes, a jar of honey and farmhouse cheese.';
+  var PHOTO_URL = 'https://sandhills.gohorizons.com/images/sandhills/holiday-christmas-gift.webp';
+  var PHOTO_ALT = 'A family by a firepit in front of a villa with a lit Christmas tree and string lights, in the pine forest at dusk.';
   var PHOTO_W = 560;
-  var PHOTO_H = 373;
+  var PHOTO_H = 373;  /* 3:2; holiday photo is 1200x800, same ratio */
 
   var DELAY_MS = 1800;
-  var STORAGE_KEY = 'hs_farmbox_popup_seen_v4';
+  var STORAGE_KEY = 'hs_farmbox_popup_seen_v5';
   var RETRY_MS = 300;
   var GIVE_UP_MS = 6000;
 
   var WHATSAPP_URL = 'https://wa.me/17546679090?text=' + encodeURIComponent(
-    'Hi! I saw the 2-night farm basket offer \u2014 I\u2019d like to book a stay.'
+    'Hi! I saw the Christmas Gift offer. I\u2019d like to book 2 nights or more for the holidays.'
   );
 
   if (window.__hsFarmBox) { return; }
