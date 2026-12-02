@@ -192,7 +192,7 @@ function FactsAndQuickCheck({ onCheck }: { onCheck: (p: Partial<Plan>) => void }
       <Rv className="facts">
         {facts.map((f) => (
           <div key={f.label}>
-            <b>{'value' in f ? <><Count to={f.value} />{'suffix' in f ? f.suffix : ''}</> : f.text}</b>
+            <b>{'value' in f ? <><Count to={f.value} /></> : f.text}</b>
             <span>{f.label}</span>
           </div>
         ))}
