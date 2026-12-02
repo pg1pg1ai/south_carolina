@@ -24,19 +24,21 @@ const SHOW_DELAY_MS = 15000;
  *  back to once-per-session. */
 const STORAGE_KEY: string | null = null;
 
-const PHOTO = '/images/sandhills/farm-basket.webp';
+/* Holiday 2026 offer (team, 2026-12-02). The farm-basket offer it replaced:
+   photo /images/sandhills/farm-basket.webp, see git history for its copy. */
+const PHOTO = '/images/sandhills/holiday-fireworks.webp';
 const PHOTO_ALT =
-  'A wicker basket on the lawn holding red wine, peaches, grapes, a jar of honey and farmhouse cheese.';
+  'A family group on the lawn by the lake at night, watching fireworks burst over the water.';
 
 const WHATSAPP_HREF = `${CONTACT_WHATSAPP_HREF}?text=${encodeURIComponent(
-  'Hi! I saw the 2-night farm basket offer — I’d like to book a stay.',
+  'Hi! I saw the holiday group offer. We’d like to book 3 or more villas for the holidays.',
 )}`;
 
 const COPY = {
-  eyebrow: 'Special stay offer',
-  title: 'Your Farm Basket is On Us',
-  body: 'Book a 2-night stay at Horizons Sandhills and enjoy a complimentary basket of fresh farm products during your stay.',
-  cta: 'Book your stay',
+  eyebrow: 'Holiday group booking offer',
+  title: 'Celebrate Together. Fireworks on Us.',
+  body: 'Book 3 or more villas for Christmas or New Year’s and enjoy a festive fireworks display on us.',
+  cta: 'Book your holiday stay',
   whatsapp: 'Message us on WhatsApp',
 };
 
@@ -177,7 +179,7 @@ export default function FarmBasketPopup() {
                   alt={PHOTO_ALT}
                   onError={() => setPhotoOk(false)}
                   className="block w-full h-auto aspect-[3/2] object-cover"
-                  style={{ objectPosition: 'center 58%' }}
+                  style={{ objectPosition: 'center 40%' }}
                 />
               </div>
             )}
