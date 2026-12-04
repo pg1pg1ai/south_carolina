@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import SandhillsLanding from './pages/SandhillsLanding';
+import { HERO_SLIDES } from './components/data/heroSlides';
 import StayDetail from './pages/StayDetail';
 import GuestGuide from './pages/GuestGuide';
 import BlogIndex from './pages/BlogIndex';
@@ -17,7 +18,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<SandhillsLanding />} />
+        <Route path="/" element={<SandhillsLanding heroSlides={HERO_SLIDES} />} />
         <Route path="/stays/:slug" element={<StayDetail />} />
         <Route path="/guide" element={<GuestGuide />} />
         <Route path="/blog" element={<BlogIndex />} />

@@ -291,7 +291,7 @@ const B2B_SCENARIOS = [
 export default function VillaCascade() {
   const [galleryStartIdx, setGalleryStartIdx] = useState<number | null>(null);
   // Categorised Airbnb gallery: test page only (/preview/slideshow) until the team approves it
-  const categorizedGallery = typeof window !== 'undefined' && window.location.pathname.startsWith('/preview/slideshow');
+  const categorizedGallery = true;
   const [comfortIdx,    setComfortIdx]    = useState<number | null>(null);
   const [experienceIdx, setExperienceIdx] = useState(0);
   const [nearbyIdx,     setNearbyIdx]     = useState<number | null>(null);
