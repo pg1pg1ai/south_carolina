@@ -5,6 +5,7 @@ import { Wifi, Bath, Utensils, Armchair, Users, Flame, Snowflake, Clock, Ban, Sa
 import Img from '../primitives/Img';
 import { sandhillsData } from '../data/sandhills';
 import PhotoGalleryModal from './PhotoGalleryModal';
+import { GALLERY_CATEGORIES } from '../data/gallery';
 
 // ── Card data ─────────────────────────────────────────────────────────────────
 
@@ -289,6 +290,8 @@ const B2B_SCENARIOS = [
 
 export default function VillaCascade() {
   const [galleryStartIdx, setGalleryStartIdx] = useState<number | null>(null);
+  // Categorised Airbnb gallery: test page only (/preview/slideshow) until the team approves it
+  const categorizedGallery = typeof window !== 'undefined' && window.location.pathname.startsWith('/preview/slideshow');
   const [comfortIdx,    setComfortIdx]    = useState<number | null>(null);
   const [experienceIdx, setExperienceIdx] = useState(0);
   const [nearbyIdx,     setNearbyIdx]     = useState<number | null>(null);
@@ -925,7 +928,7 @@ export default function VillaCascade() {
 
       {createPortal(
         <AnimatePresence>
-          {galleryStartIdx !== null && <PhotoGalleryModal photos={GALLERY_PHOTOS} onClose={() => setGalleryStartIdx(null)} />}
+          {galleryStartIdx !== null && <PhotoGalleryModal photos={GALLERY_PHOTOS} categories={categorizedGallery ? GALLERY_CATEGORIES : undefined} onClose={() => setGalleryStartIdx(null)} />}
         </AnimatePresence>,
         document.body
       )}

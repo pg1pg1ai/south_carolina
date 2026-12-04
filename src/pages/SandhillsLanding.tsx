@@ -29,7 +29,7 @@ import StackCard from '../components/primitives/StackCard';
 import RoundedEntry from '../components/primitives/RoundedEntry';
 
 
-export default function SandhillsLanding({ heroImage }: { heroImage?: { desktop: string; mobile: string; position?: string; scrim?: boolean } } = {}) {
+export default function SandhillsLanding({ heroImage, heroSlides }: { heroImage?: { desktop: string; mobile: string; position?: string; scrim?: boolean }; heroSlides?: string[] } = {}) {
   const [bookingBarVisible, setBookingBarVisible] = useState(false);
   const [landStoryOpen, setLandStoryOpen] = useState(false);
   const mobileGlanceRef = useRef<HTMLDivElement>(null);
@@ -84,6 +84,7 @@ export default function SandhillsLanding({ heroImage }: { heroImage?: { desktop:
           primaryCta={d.hero.primaryCta}
           secondaryCta={d.hero.secondaryCta}
           heroImage={heroImage}
+          heroSlides={heroSlides}
         />
 
         {/* Mobile: GLANCE + PRESS — same cards as desktop, light bg */}

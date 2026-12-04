@@ -2,15 +2,22 @@ import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 
+import type { GalleryCategory } from '../data/gallery';
+
 interface Props {
   photos: string[];
+  /** When given, the grid gets category tabs ("All" first) and section headings. */
+  categories?: GalleryCategory[];
   onClose: () => void;
 }
 
-// Flat photo gallery — no categories. Grid on open (like a phone photo app);
-// tap a photo to enlarge it, arrows page through the whole set.
-export default function PhotoGalleryModal({ photos, onClose }: Props) {
+// Photo gallery. Grid on open (like a phone photo app); tap a photo to enlarge
+// it, arrows page through the photos of the selected tab.
+export default function PhotoGalleryModal({ photos: flatPhotos, categories, onClose }: Props) {
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
+  const [tab, setTab] = useState<number>(-1); // -1 = All
+  const sections = categories?.length ? (tab === -1 ? categories : [categories[tab]]) : [{ name: '', photos: flatPhotos }];
+  const photos = sections.flatMap((c) => c.photos);
 
   const prev = useCallback(() => setActiveIdx((i) => (i === null ? null : (i > 0 ? i - 1 : photos.length - 1))), [photos.length]);
   const next = useCallback(() => setActiveIdx((i) => (i === null ? null : (i < photos.length - 1 ? i + 1 : 0))), [photos.length]);
@@ -65,24 +72,53 @@ export default function PhotoGalleryModal({ photos, onClose }: Props) {
         </button>
 
         {activeIdx === null ? (
-          // ── Grid — every photo, no categories ──
+          // ── Grid — category tabs, then every photo of the tab (grouped under headings on "All") ──
           <div className="flex-1 overflow-y-auto" style={{ padding: 'clamp(20px, 5vw, 56px)' }}>
-            <p className="font-eyebrow uppercase text-linen/45" style={{ fontSize: 11, letterSpacing: '0.22em', marginBottom: 'clamp(16px, 2.4vh, 28px)' }}>
+            <p className="font-eyebrow uppercase text-linen/45" style={{ fontSize: 11, letterSpacing: '0.22em', marginBottom: 'clamp(12px, 2vh, 20px)' }}>
               Gallery · {photos.length} photos
             </p>
-            <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-7" style={{ gap: 'clamp(5px, 0.8vw, 10px)' }}>
-              {photos.map((src, i) => (
-                <button
-                  key={`${src}-${i}`}
-                  onClick={() => setActiveIdx(i)}
-                  className="relative overflow-hidden rounded-lg group"
-                  style={{ aspectRatio: '1 / 1' }}
-                >
-                  <img src={src} alt="" loading="lazy" className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105" />
-                  <div className="absolute inset-0 ring-1 ring-inset ring-linen/0 group-hover:ring-linen/25 transition-all duration-300" />
-                </button>
-              ))}
-            </div>
+            {categories?.length ? (
+              <div className="flex overflow-x-auto" style={{ gap: 8, marginBottom: 'clamp(18px, 3vh, 32px)', paddingRight: 48, scrollbarWidth: 'none' }}>
+                {[{ name: 'All', photos: [] as string[] }, ...categories].map((c, i) => {
+                  const on = tab === i - 1;
+                  return (
+                    <button
+                      key={c.name}
+                      onClick={() => setTab(i - 1)}
+                      className="shrink-0 rounded-full transition-colors"
+                      style={{ padding: '8px 16px', fontFamily: 'Inter, system-ui, sans-serif', fontSize: 13, whiteSpace: 'nowrap', color: on ? '#100D09' : 'rgba(242,237,227,.85)', background: on ? '#F2EDE3' : 'rgba(242,237,227,.08)', border: on ? '1px solid #F2EDE3' : '1px solid rgba(242,237,227,.16)' }}
+                    >
+                      {c.name}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : null}
+            {sections.map((sec, si) => {
+              const offset = sections.slice(0, si).reduce((n, c) => n + c.photos.length, 0);
+              return (
+                <section key={sec.name || 'all'} style={{ marginBottom: sections.length > 1 ? 'clamp(24px, 4vh, 40px)' : 0 }}>
+                  {sections.length > 1 && (
+                    <h3 className="font-display text-linen" style={{ fontSize: 'clamp(18px, 2vw, 22px)', marginBottom: 12 }}>
+                      {sec.name} <span className="text-linen/40" style={{ fontSize: 13, fontFamily: 'Inter, system-ui, sans-serif' }}>{sec.photos.length}</span>
+                    </h3>
+                  )}
+                  <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-7" style={{ gap: 'clamp(5px, 0.8vw, 10px)' }}>
+                    {sec.photos.map((src, i) => (
+                      <button
+                        key={`${src}-${i}`}
+                        onClick={() => setActiveIdx(offset + i)}
+                        className="relative overflow-hidden rounded-lg group"
+                        style={{ aspectRatio: '1 / 1' }}
+                      >
+                        <img src={src} alt="" loading="lazy" className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105" />
+                        <div className="absolute inset-0 ring-1 ring-inset ring-linen/0 group-hover:ring-linen/25 transition-all duration-300" />
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              );
+            })}
           </div>
         ) : (
           // ── Lightbox — enlarged photo, arrows page through the flat set ──

@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform, useMotionValueEvent, type MotionValue 
 import { TreeEvergreenIcon, WavesIcon, HouseSimpleIcon, BicycleIcon, PathIcon, FireIcon, MoonStarsIcon } from '@phosphor-icons/react';
 import Button from '../primitives/Button';
 import { openBooking } from '../data/booking';
+import HeroSlideshow from './HeroSlideshow';
 
 export const FONT     = 'Urbanist, Encode Sans Expanded, ui-sans-serif';
 const LEFT     = 'max(24px, calc(50vw - 760px))';
@@ -104,9 +105,11 @@ interface Props {
   secondaryCta: { label: string; href: string };
   /** Preview only (/preview/hero/:id): swap the top photo without touching the live homepage. */
   heroImage?: { desktop: string; mobile: string; position?: string; scrim?: boolean };
+  /** Preview only (/preview/slideshow): crossfade through these photos instead of the single hero photo. */
+  heroSlides?: string[];
 }
 
-export default function HeroImmersive({ primaryCta, secondaryCta, heroImage }: Props) {
+export default function HeroImmersive({ primaryCta, secondaryCta, heroImage, heroSlides }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollY } = useScroll();
   const h = typeof window !== 'undefined' ? window.innerHeight : 800;
@@ -215,7 +218,7 @@ export default function HeroImmersive({ primaryCta, secondaryCta, heroImage }: P
 
           {/* Top photo */}
           <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 'calc(75% + 75px)' }}>
-            <div style={{ position: 'absolute', inset: 0 }}>
+            {heroSlides?.length ? <HeroSlideshow slides={heroSlides} /> : <div style={{ position: 'absolute', inset: 0 }}>
               <picture>
                 <source media="(max-width: 767px)" srcSet={heroImage?.mobile ?? '/images/sandhills/mobile.webp'} />
                 <source media="(min-width: 768px)" srcSet={heroImage?.desktop ?? '/images/sandhills/desktop.webp'} />
@@ -227,8 +230,8 @@ export default function HeroImmersive({ primaryCta, secondaryCta, heroImage }: P
                   width={2400} height={1600}
                 />
               </picture>
-            </div>
-            {heroImage?.scrim && <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(8,10,8,.55) 0%, rgba(8,10,8,.18) 16%, rgba(8,10,8,0) 30%)' }} />}
+            </div>}
+            {(heroImage?.scrim || heroSlides?.length) && <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, rgba(8,10,8,.55) 0%, rgba(8,10,8,.18) 16%, rgba(8,10,8,0) 30%)' }} />}
           </div>
 
           {/* Blur panel */}
