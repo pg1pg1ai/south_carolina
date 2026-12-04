@@ -47,11 +47,19 @@ const SOCIALS = [
   { name: 'Reddit', href: 'https://www.reddit.com/user/HorizonsGetaway/', Icon: RedditIcon },
 ] as const;
 
-// Two nav columns — every link targets a real block anchor on the page,
-// in the order the blocks appear while scrolling.
+// Three nav columns: the villa and the land, private events, and planning a stay.
 type FooterLink = { label: string; href?: string; onClick?: () => void };
 
-const cols: { title: string; links: FooterLink[] }[] = [
+// On pages that carry the photo gallery (home, previews) the link opens it in
+// place; elsewhere it goes home and the homepage opens it from the #gallery hash.
+const galleryLink = (): FooterLink => {
+  const here = typeof window !== 'undefined' && (window.location.pathname === '/' || window.location.pathname.startsWith('/preview/slideshow'));
+  return here
+    ? { label: 'Gallery', onClick: () => window.dispatchEvent(new CustomEvent('open-gallery')) }
+    : { label: 'Gallery', href: '/#gallery' };
+};
+
+const cols = (): { title: string; links: FooterLink[] }[] => [
   {
     title: 'Explore',
     links: [
@@ -59,6 +67,17 @@ const cols: { title: string; links: FooterLink[] }[] = [
       { label: 'Step Inside', href: '/#inside' },
       { label: 'On The Property', href: '/#land' },
       { label: 'Nearby', href: '/#nearby' },
+      galleryLink(),
+      { label: 'Blog', href: '/blog' },
+    ],
+  },
+  {
+    title: 'Private Events',
+    links: [
+      { label: 'Event Formats', href: '/events#formats' },
+      { label: 'The Estate', href: '/events#estate' },
+      { label: 'Planning FAQ', href: '/events#faq' },
+      { label: 'Plan Your Event', href: '/events#plan' },
     ],
   },
   {
@@ -66,7 +85,6 @@ const cols: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: 'Check Availability', onClick: openBooking },
       { label: 'Getting Here', href: '/#getting-here' },
-      { label: 'Private Events', href: '/events' },
       { label: 'Contact Us', href: '/#reserve' },
     ],
   },
@@ -102,8 +120,8 @@ export default function Footer({ compact = false, cta, logo }: { compact?: boole
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 sm:gap-[74px] mb-12 max-w-3xl">
-          {cols.map((col) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-[64px] mb-12 max-w-5xl">
+          {cols().map((col) => (
             <div key={col.title}>
               <p className="eyebrow text-linen/40 mb-5">{col.title}</p>
               {/* Links flow into 2 columns of 2 at every width (a single stack ran ~1,100px on phones) */}
