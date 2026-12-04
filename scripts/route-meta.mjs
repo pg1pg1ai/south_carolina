@@ -33,7 +33,7 @@ for (const r of ROUTES) {
   h = swap(h, /<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${url}" />`, 'og:url');
   h = swap(h, /<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${ORIGIN}${r.image}" />`, 'og:image');
   // the homepage hero preloads don't apply here; preload this page's hero instead
-  h = swap(h, /\s*<link rel="preload" as="image" href="\/images\/sandhills\/desktop\.webp"[^>]*>\s*<link rel="preload" as="image" href="\/images\/sandhills\/mobile\.webp"[^>]*>/,
+  h = swap(h, /\s*<link rel="preload" as="image" href="\/images\/sandhills\/hero-slides\/01\.webp"[^>]*>/,
     `\n    <link rel="preload" as="image" href="${r.preload}" fetchpriority="high" />`, 'hero preloads');
   mkdirSync(`dist/${r.path}`, { recursive: true });
   writeFileSync(`dist/${r.path}/index.html`, h);
