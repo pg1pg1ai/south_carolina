@@ -170,7 +170,7 @@ commented out and never reach the page.
   in the team's order, `public/images/sandhills/hero-slides/01.webp` … `14.webp`,
   crossfaded by `src/components/blocks/HeroSlideshow.tsx`. `index.html` preloads 01;
   `scripts/route-meta.mjs` swaps that preload for /events, so keep its regex in step.
-  `desktop.webp` / `mobile.webp` remain only as the og:image / fallback.
+  `desktop.webp` / `mobile.webp` remain only as the fallback when no slides are passed.
 
 ### Land history strip / press feature band
 - **Component:** `src/components/blocks/PressFeature.tsx`
