@@ -103,9 +103,9 @@ function HeroLabel({ progress, index }: { progress: MotionValue<number>; index: 
 interface Props {
   primaryCta: { label: string; href: string };
   secondaryCta: { label: string; href: string };
-  /** Preview only (/preview/hero/:id): swap the top photo without touching the live homepage. */
+  /** Optional single hero photo (used when no slides are passed). */
   heroImage?: { desktop: string; mobile: string; position?: string; scrim?: boolean };
-  /** Preview only (/preview/slideshow): crossfade through these photos instead of the single hero photo. */
+  /** Homepage: crossfade through these photos instead of the single hero photo. */
   heroSlides?: string[];
 }
 

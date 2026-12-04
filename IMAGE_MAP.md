@@ -159,20 +159,18 @@ commented out and never reach the page.
   `[...HERO_IMAGES, ...COMFORT_CARDS.map(c => c.image)]` — 11 photos, no files of
   its own. To change what appears here, edit `HERO_IMAGES` or `COMFORT_CARDS`
   above; this modal has no separate image list to maintain.
-- **Categorised version (test, 2026-12-04):** on `/preview/slideshow` only, the same
-  modal gets category tabs fed by `GALLERY_CATEGORIES` in
-  `src/components/data/gallery.ts` (52 Airbnb photos sorted by the team into The
-  Forest Villa / Bedroom / Bathroom / Kitchen / Lake & Wood-Fired Sauna / Amenities),
-  files in `public/images/sandhills/gallery/<category>/NN.webp`. The switch is
-  `categorizedGallery` in `VillaCascade.tsx`; to go live, make it always true.
+- **Categorised (live since 2026-12-04):** the modal shows category tabs fed by
+  `GALLERY_CATEGORIES` in `src/components/data/gallery.ts` (52 Airbnb photos sorted by
+  the team into The Forest Villa / Bedroom / Bathroom / Kitchen / Lake & Wood-Fired
+  Sauna / Amenities), files in `public/images/sandhills/gallery/<category>/NN.webp`.
+  Switch: `categorizedGallery` in `VillaCascade.tsx` (now always true).
 
-### Hero slideshow (test, 2026-12-04)
-- `/preview/slideshow` (`src/pages/PreviewSlideshow.tsx`, noindex, unlinked) renders
-  the homepage with `heroSlides`: 14 photos in the team's order,
-  `public/images/sandhills/hero-slides/01.webp` … `14.webp`, crossfaded by
-  `src/components/blocks/HeroSlideshow.tsx`. The live homepage still uses
-  `desktop.webp` / `mobile.webp`. To go live, pass the same list to `<SandhillsLanding>`
-  on `/` and delete the preview page.
+### Hero slideshow (live since 2026-12-04)
+- `/` passes `HERO_SLIDES` (`src/components/data/heroSlides.ts`) to the hero: 14 photos
+  in the team's order, `public/images/sandhills/hero-slides/01.webp` … `14.webp`,
+  crossfaded by `src/components/blocks/HeroSlideshow.tsx`. `index.html` preloads 01;
+  `scripts/route-meta.mjs` swaps that preload for /events, so keep its regex in step.
+  `desktop.webp` / `mobile.webp` remain only as the og:image / fallback.
 
 ### Land history strip / press feature band
 - **Component:** `src/components/blocks/PressFeature.tsx`

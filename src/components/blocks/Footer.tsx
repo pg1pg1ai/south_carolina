@@ -50,10 +50,10 @@ const SOCIALS = [
 // Three nav columns: the villa and the land, private events, and planning a stay.
 type FooterLink = { label: string; href?: string; onClick?: () => void };
 
-// On pages that carry the photo gallery (home, previews) the link opens it in
+// On the homepage (which carries the photo gallery) the link opens it in
 // place; elsewhere it goes home and the homepage opens it from the #gallery hash.
 const galleryLink = (): FooterLink => {
-  const here = typeof window !== 'undefined' && (window.location.pathname === '/' || window.location.pathname.startsWith('/preview/slideshow'));
+  const here = typeof window !== 'undefined' && window.location.pathname === '/';
   return here
     ? { label: 'Gallery', onClick: () => window.dispatchEvent(new CustomEvent('open-gallery')) }
     : { label: 'Gallery', href: '/#gallery' };

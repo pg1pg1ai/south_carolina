@@ -290,7 +290,7 @@ const B2B_SCENARIOS = [
 
 export default function VillaCascade() {
   const [galleryStartIdx, setGalleryStartIdx] = useState<number | null>(null);
-  // Categorised Airbnb gallery: test page only (/preview/slideshow) until the team approves it
+  // Categorised Airbnb gallery (category tabs), live since 2026-12-04
   const categorizedGallery = true;
   const [comfortIdx,    setComfortIdx]    = useState<number | null>(null);
   const [experienceIdx, setExperienceIdx] = useState(0);
