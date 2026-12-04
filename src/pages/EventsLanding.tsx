@@ -73,6 +73,7 @@ function Count({ to }: { to: number }) {
 const NAV = [
   { label: 'Stays', href: '/#stays' },
   { label: 'The Land', href: '/#land' },
+  { label: 'Events', href: '/events', current: true },
   { label: 'Gallery', href: '/#gallery' },
   { label: 'Blog', href: '/blog' },
   { label: 'Reserve', href: '/#reserve' },
@@ -89,7 +90,7 @@ function Header() {
       <header className={`hd g${solid ? ' solid' : ''}`}>
         <a className="logo" href="/" aria-label="Horizons Sandhills home"><img src="/logo-sandhills.svg" alt="Horizons Sandhills" /></a>
         <nav className="mid" aria-label="Main">
-          {NAV.map((l) => <a key={l.label} href={l.href}>{l.label}</a>)}
+          {NAV.map((l) => <a key={l.label} href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a>)}
         </nav>
         <div className="r">
           <a className="btn ghost wa" href={CONTACT_WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" aria-label="Text us on WhatsApp"><WhatsAppIcon /></a>
@@ -101,7 +102,7 @@ function Header() {
       </header>
       {menu && (
         <nav className="mnav" aria-label="Main">
-          {NAV.map((l) => <a key={l.label} href={l.href} onClick={() => setMenu(false)}>{l.label}</a>)}
+          {NAV.map((l) => <a key={l.label} href={l.href} aria-current={l.current ? 'page' : undefined} onClick={() => setMenu(false)}>{l.label}</a>)}
         </nav>
       )}
     </>
@@ -324,7 +325,7 @@ function Formats({ onPick }: { onPick: (t: EventType) => void }) {
   const pinned = wide && !reduce;
   const pick = (t: EventType) => { onPick(t); scrollToPlan(); };
   return (
-    <section className="reel" style={{ padding: 0 }} aria-labelledby="ev-formats">
+    <section id="formats" className="reel" style={{ padding: 0 }} aria-labelledby="ev-formats">
       <div ref={pin} className="reel-pin" style={{ height: pinned ? `calc(100vh + ${dist}px)` : undefined }}>
         <div className="reel-stick">
           <div className="g"><div className="w reel-hd">
@@ -371,7 +372,7 @@ function Estate() {
   const [k, setK] = useState<string>('hall');
   const s = spaces.find((x) => x.key === k) ?? spaces[0];
   return (
-    <section className="g" style={{ paddingTop: 0 }} aria-labelledby="ev-estate"><div className="w">
+    <section id="estate" className="g" style={{ paddingTop: 0 }} aria-labelledby="ev-estate"><div className="w">
       <div className="estate-hd">
         <Rv><p className="eb">The estate</p><h2 id="ev-estate">Indoors, Outdoors, <em>or Both.</em></h2></Rv>
         <Rv><p className="lead">Two indoor event spaces and acres of open land, all on one property. Tap a point on the map to see what it is and how many guests it holds.</p></Rv>
@@ -493,7 +494,7 @@ function HowItWorks() {
 
 function Faq() {
   return (
-    <section className="g" style={{ paddingTop: 0 }} aria-labelledby="ev-faq"><div className="w faqg">
+    <section id="faq" className="g" style={{ paddingTop: 0 }} aria-labelledby="ev-faq"><div className="w faqg">
       <Rv><p className="eb">FAQ for organizers</p><h2 id="ev-faq">Planning Questions, <em>Answered.</em></h2>
         <p className="lead">Can't find yours? <a href="#plan" onClick={(e) => { e.preventDefault(); scrollToPlan(); }}>Ask the team</a>, they reply within an hour.</p></Rv>
       <FaqList />
@@ -629,6 +630,14 @@ function MobileBar() {
 export default function EventsLanding() {
   const [plan, setPlan] = useState<Plan>({ type: 'Corporate Retreat', dates: '', guests: 40, note: '' });
   const merge = (p: Partial<Plan>) => setPlan((cur) => ({ ...cur, ...Object.fromEntries(Object.entries(p).filter(([, v]) => v !== undefined && v !== '')) }));
+
+  // Footer links from other pages (/events#faq etc.): the sections render after load, so scroll once they exist
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!id) return;
+    const t = window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+    return () => window.clearTimeout(t);
+  }, []);
 
   useEffect(() => {
     const prevTitle = document.title;

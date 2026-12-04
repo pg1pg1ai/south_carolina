@@ -13,6 +13,7 @@ type NavLink = { label: string; href: string; onClick?: () => void };
 const landingLinks: NavLink[] = [
   { label: 'Stays',    href: '#stays' },
   { label: 'The Land', href: '#land' },
+  { label: 'Events',   href: '/events' },
   { label: 'Gallery',  href: '#', onClick: openGallery },
   { label: 'Blog',     href: '/blog' },
   { label: 'Reserve',  href: '#reserve' },
@@ -21,6 +22,7 @@ const landingLinks: NavLink[] = [
 const pageLinks: NavLink[] = [
   { label: 'Stays',    href: '/#stays' },
   { label: 'The Land', href: '/#land' },
+  { label: 'Events',   href: '/events' },
   { label: 'Gallery',  href: '/#gallery' },
   { label: 'Blog',     href: '/blog' },
   { label: 'Reserve',  href: '/#reserve' },
@@ -280,7 +282,7 @@ const fullBgOpacity    = useTransform(scrollY, [0, trigger * 0.4], [0, 1]);
             >
               {navLinks.map((l, i) => (
                 <motion.a
-                  key={l.href}
+                  key={l.label}
                   href={l.href}
                   className="eyebrow-lg text-linen/80 hover:text-linen"
                   style={{ padding: '16px 0', borderBottom: i < navLinks.length - 1 ? '1px solid rgba(231,222,199,0.08)' : 'none' }}
