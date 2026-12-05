@@ -4,9 +4,14 @@
 // they must never reach the browser bundle):
 //   RESEND_API_KEY   — from resend.com (required)
 //   INQUIRY_TO_EMAIL — optional override; comma-separated for several recipients
+//   INQUIRY_FROM_EMAIL — optional sender override (must be on a domain verified in Resend)
 
 // Every submission goes to both inboxes at once (one Resend call, multiple
 // recipients — each address gets its own copy).
+// gohorizons.com failed Resend verification (found 2026-12-04, every lead bounced with 403),
+// so leads go out from the verified gohorizons.ge domain until .com is fixed.
+const DEFAULT_FROM = 'Horizons Sandhills Website <inquiries@gohorizons.ge>';
+
 const DEFAULT_TO_EMAILS = ['hello@gohorizons.com', 'aiartificial.horizons@gmail.com'];
 
 const FORM_LABELS: Record<string, string> = {
@@ -61,7 +66,7 @@ export default async function handler(req: any, res: any) {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        from: 'Horizons Sandhills Website <inquiries@gohorizons.com>',
+        from: process.env.INQUIRY_FROM_EMAIL || DEFAULT_FROM,
         to: toEmails,
         subject: `${title} — Horizons Sandhills`,
         html: `<h2>${escapeHtml(title)}</h2><table>${rows}</table>`,
