@@ -8,9 +8,9 @@
 
 // Every submission goes to both inboxes at once (one Resend call, multiple
 // recipients — each address gets its own copy).
-// gohorizons.com failed Resend verification (found 2026-12-04, every lead bounced with 403),
-// so leads go out from the verified gohorizons.ge domain until .com is fixed.
-const DEFAULT_FROM = 'Horizons Sandhills Website <inquiries@gohorizons.ge>';
+// Sandhills sends from its own gohorizons.com address, never the Georgian .ge domain.
+// gohorizons.com is verified in the main Horizons Resend account; RESEND_API_KEY must be a key from that account.
+const DEFAULT_FROM = 'Horizons Sandhills Website <inquiries@gohorizons.com>';
 
 const DEFAULT_TO_EMAILS = ['hello@gohorizons.com', 'aiartificial.horizons@gmail.com'];
 
