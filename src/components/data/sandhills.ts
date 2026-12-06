@@ -155,7 +155,7 @@ export const sandhillsData = {
   activities: [
     {
       title: 'Sauna sessions', note: 'Evenings, 5 to 9 pm', tag: 'Included', image: '/images/sandhills/sauna_session.webp',
-      schedule: 'Daily · 5 – 9 pm', location: 'Lakeside sauna pavilion',
+      schedule: 'Daily · 5 to 9 pm', location: 'Lakeside sauna pavilion',
       points: ['Wood-fired, reaches 90 °C in 40 min', 'Cold plunge in the lake, steps away', 'Seats 6 · towels provided', 'No booking needed'],
     },
     {
