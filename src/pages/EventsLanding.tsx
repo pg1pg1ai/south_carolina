@@ -1,3 +1,4 @@
+import FarmBasketPopup from '../components/blocks/FarmBasketPopup';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import {
   AnimatePresence, animate, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useTransform,
@@ -689,6 +690,7 @@ export default function EventsLanding() {
         <Faq />
         <PlanForm plan={plan} setPlan={setPlan} />
       </main>
+      <FarmBasketPopup />
       <Footer logo="/logo-sandhills.svg" cta={{ line: 'The whole property, for your group only.', label: 'Plan Your Event', onClick: scrollToPlan }} />
       <MobileBar />
       <BookingModal />
