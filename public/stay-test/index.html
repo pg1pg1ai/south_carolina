@@ -113,7 +113,7 @@ nav.tabs a[aria-current=page] svg{color:var(--o)}
 .find input{width:100%;min-height:50px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:#fff;font-size:17px}
 .err{color:#b3261e;font-size:14px;min-height:20px;margin:10px 0 0}
 .hint{font-size:13px;color:var(--muted);margin-top:14px}
-.sheet{position:fixed;inset:0;background:rgba(10,18,10,.5);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.sheet{position:fixed;inset:0;background:rgba(10,18,10,.5);display:none;align-items:flex-end;justify-content:center;z-index:30}
 .sheet.on{display:flex}
 .sheet>div{background:var(--paper);width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom))}
 .bubble{background:#dcf8c6;border-radius:14px 14px 4px 14px;padding:12px 14px;font-size:15px;white-space:pre-line;margin:12px 0 14px}
@@ -343,6 +343,7 @@ document.querySelectorAll('#arrChips .chip').forEach(function(ch){ ch.onclick=fu
   document.querySelectorAll('#arrChips .chip').forEach(function(x){x.setAttribute('aria-pressed','false');});
   ch.setAttribute('aria-pressed','true');
   arrNote.textContent = ch.textContent==='After 9 PM' ? 'Thanks. Ekaterina will be in touch about a late arrival.' : 'Thanks, we will expect you '+ch.textContent+'.';
+  try{ arrNote.scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){ arrNote.scrollIntoView(); }
 };});
 document.getElementById('findForm').onsubmit=function(ev){
   ev.preventDefault();
