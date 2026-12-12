@@ -95,7 +95,7 @@ export const guideData = {
     title: 'Guest Guide — Horizons Sandhills',
     manager: 'Ekaterina',
     address: '423 Woodmen Rd, Patrick, SC 29584',
-    gps: '34.5663,-80.1024',
+    gps: '34.6046,-80.0974',
     nearestTown: 'Patrick, SC',
   },
 
