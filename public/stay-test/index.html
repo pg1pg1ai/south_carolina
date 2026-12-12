@@ -31,7 +31,7 @@ h1{font-size:40px;line-height:1.02}
 h1 em,h2 em{font-style:normal;font-weight:500;color:var(--o)}
 h2{font-size:30px;line-height:1.05;margin-bottom:12px}
 .eb{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
-.hero{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:min(610px,calc(100svh - 150px));padding:120px 20px 24px;color:#fff;overflow:hidden;background:#0d1110}
+.hero{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:min(156.4vw,750px);padding:120px 20px 24px;color:#fff;overflow:hidden;background:#0d1110}
 .hero .bg{position:absolute;inset:0;background:url(/stay-test/assets/hero-09.webp) 38% 55%/cover;transform-origin:50% 60%;animation:drift 14s ease-out both}
 @keyframes drift{from{transform:scale(1.1)}to{transform:scale(1.02)}}
 @media (prefers-reduced-motion:reduce){.hero .bg{animation:none;transform:scale(1.02)}}
@@ -140,7 +140,7 @@ nav.tabs a[aria-current=page] svg{color:var(--o)}
     <p class="eb">Your stay</p>
     <h1>Find your <em>booking.</em></h1>
     <p style="margin-top:12px">Enter the booking number from your confirmation email and the last name on the booking.</p>
-    <form id="findForm" novalidate>
+    <form id="findForm" novalidate onsubmit="return false">
       <label for="fNo">Booking number</label>
       <input id="fNo" autocomplete="off" autocapitalize="characters" placeholder="10 letters and numbers">
       <label for="fName">Last name</label>
@@ -158,7 +158,7 @@ nav.tabs a[aria-current=page] svg{color:var(--o)}
   <div class="hero">
     <div class="bg" role="img" aria-label="Sunset over the lake at Horizons Sandhills, a canoe on the shore by the dock"></div>
     <p class="eb">Your stay · Confirmed</p>
-    <h1>See you in <em>7 days,</em> Sam.</h1>
+    <h1>See you in <em>7 days,</em><br>Sam.</h1>
     <div class="glass">
       <div class="range"><div><small>Check-in</small><b>Fri, Dec 19</b><br><em>from 2 PM</em></div><span class="arrow"><span>2 nights</span></span><div style="text-align:right"><small>Checkout</small><b>Sun, Dec 21</b><br><em>by 12 PM</em></div></div>
       <div class="row2"><span><b>Forest Villa 3</b> · 2 guests</span><span>DEMO2412</span></div>
@@ -304,7 +304,12 @@ nav.tabs a[aria-current=page] svg{color:var(--o)}
   <button class="btn o" id="shX">Got it</button>
 </div></div>
 
-<script>var G = {name:'Sam', last:'Test', no:'DEMO2412', cabin:'Forest Villa 3', dates:'Dec 19 to 21'};
+<script>
+var MEM={};
+function sget(k){ try{ var v=localStorage.getItem(k); if(v!==null) return v; }catch(e){} return MEM.hasOwnProperty(k)?MEM[k]:null; }
+function sset(k,v){ MEM[k]=String(v); try{ localStorage.setItem(k,v); }catch(e){} }
+function sdel(k){ delete MEM[k]; try{ localStorage.removeItem(k); }catch(e){} }
+var G = {name:'Sam', last:'Test', no:'DEMO2412', cabin:'Forest Villa 3', dates:'Dec 19 to 21'};
 var MSG = {
   late: 'Hi Ekaterina, this is '+G.name+' '+G.last+' in '+G.cabin+', booking '+G.no+'.\nCould we check out late, at about 2 PM? I understand the fee is 10% of the nightly rate.',
   sauna: 'Hi Ekaterina, this is '+G.name+' in '+G.cabin+', booking '+G.no+'.\nCould you heat the sauna for us tonight at about 6 PM?',
@@ -337,16 +342,16 @@ document.getElementById('findForm').onsubmit=function(ev){
   ev.preventDefault();
   var no=fNo.value.trim().toUpperCase(), ln=fName.value.trim().toLowerCase();
   if(!no||!ln){ fErr.textContent='Enter both the booking number and the last name.'; return; }
-  if(no===G.no && ln===G.last.toLowerCase()){ localStorage.setItem('shStay','1'); fErr.textContent=''; go('stay'); track('found',{}); }
+  if(no===G.no && ln===G.last.toLowerCase()){ sset('shStay','1'); fErr.textContent=''; go('stay'); track('found',{}); }
   else { fErr.textContent='We could not find that booking. Check the confirmation email, or WhatsApp us.'; track('notfound',{}); }
 };
 // tiny test log: time on each screen, kept on this phone only
-var LOG = JSON.parse(localStorage.getItem('shLog')||'[]');
-function track(k,d){ LOG.push({t:Date.now(),k:k,d:d}); localStorage.setItem('shLog',JSON.stringify(LOG.slice(-300))); }
+var LOG = []; try{ LOG = JSON.parse(sget('shLog')||'[]'); }catch(e){}
+function track(k,d){ LOG.push({t:Date.now(),k:k,d:d}); sset('shLog',JSON.stringify(LOG.slice(-300))); }
 function go(id){ location.hash=id; }
 function route(){
   var id=(location.hash||'').slice(1);
-  if(!localStorage.getItem('shStay')) id='find';
+  if(!sget('shStay')) id='find';
   if(!document.getElementById(id)) id='stay';
   document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('on', s.id===id); });
   document.body.classList.toggle('stay', id==='stay');
@@ -357,8 +362,8 @@ function route(){
   window.scrollTo(0,0); track('screen',{id:id});
 }
 window.addEventListener('hashchange',route);
-if(new URLSearchParams(location.search).has('reset')){ localStorage.removeItem('shStay'); localStorage.removeItem('shLog'); }
-if(new URLSearchParams(location.search).has('stay')) localStorage.setItem('shStay','1');
+if(new URLSearchParams(location.search).has('reset')){ sdel('shStay'); sdel('shLog'); }
+if(new URLSearchParams(location.search).has('stay')) sset('shStay','1');
 route();
 </script>
 </body>
