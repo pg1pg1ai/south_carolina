@@ -29,6 +29,8 @@ graphify-out
 # IS the Custom Header block pasted into the dashboard, and without it the
 # pop-up cannot be rebuilt from this repo.
 !docs/cloudbeds-popup/*.html
+# The guest stay prototype is a hand-written static page served from public/.
+!public/stay-test/*.html
 Yagrumo*
 .env
 .env.*
