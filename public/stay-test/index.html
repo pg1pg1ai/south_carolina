@@ -55,6 +55,11 @@ h2{font-size:30px;line-height:1.05;margin-bottom:12px}
 .facts small{display:block;font-size:12px;opacity:.7}
 .facts b{font-weight:500}
 section.blk{padding:24px 20px 6px}
+.hero+section.blk{padding-top:10px}
+.next{padding-top:14px}
+.next .eb{margin-bottom:2px}
+.next>b{display:block;line-height:1.3}
+.next p{margin-top:2px!important;margin-bottom:10px!important}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
 .next{border-color:var(--o);background:#fbf3ec}
 .next .eb{color:var(--o)}
@@ -366,6 +371,7 @@ window.addEventListener('hashchange',route);
 if(new URLSearchParams(location.search).has('reset')){ sdel('shStay'); sdel('shLog'); }
 if(new URLSearchParams(location.search).has('stay')) sset('shStay','1');
 route();
+if('serviceWorker' in navigator && location.protocol==='https:'){ window.addEventListener('load',function(){ navigator.serviceWorker.register('/stay-test-sw.js',{scope:'/stay-test'}).catch(function(){}); }); }
 </script>
 </body>
 </html>
