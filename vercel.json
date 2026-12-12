@@ -4,6 +4,7 @@
   ],
   "rewrites": [
     { "source": "/events", "destination": "/events/index.html" },
+    { "source": "/stay-test", "destination": "/stay-test/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
