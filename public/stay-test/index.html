@@ -14,9 +14,14 @@
 html,body{margin:0;background:var(--paper);color:var(--pine);font:16px/1.5 "Inter",system-ui,sans-serif}
 button,input,select{font:inherit;color:inherit}
 a{color:inherit}
-.app{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:96px;position:relative}
+.app{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:110px;position:relative}
 .proto{background:var(--o);color:#fff;font-size:12px;text-align:center;padding:6px 12px;letter-spacing:.02em}
-header.top{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:var(--pine);color:var(--cream)}
+header.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 20px;background:var(--pine);color:var(--cream)}
+header.top img{grid-column:2}
+header.top .off{grid-column:3;justify-self:end}
+.app{position:relative}
+body.stay header.top{position:absolute;left:0;right:0;top:28px;z-index:5;background:transparent}
+body.stay header.top img{filter:drop-shadow(0 1px 10px rgba(0,0,0,.45))}
 header.top img{height:34px;display:block}
 .prop{font-size:13px;border:1px solid rgba(241,237,222,.35);border-radius:99px;padding:6px 12px;background:none;color:var(--cream)}
 .off{font-size:12px;color:rgba(241,237,222,.75);display:flex;align-items:center;gap:6px}
@@ -26,22 +31,25 @@ h1{font-size:40px;line-height:1.02}
 h1 em,h2 em{font-style:normal;font-weight:500;color:var(--o)}
 h2{font-size:30px;line-height:1.05;margin-bottom:12px}
 .eb{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
-.hero{position:relative;display:flex;flex-direction:column;justify-content:flex-start;padding:20px 20px 22px;color:var(--cream);overflow:hidden;background:#0d1110}
-.hero .bg{position:absolute;inset:0;background:url(/stay-test/assets/hero-09.webp) center 62%/cover;transform-origin:50% 40%;animation:drift 14s ease-out both}
-@keyframes drift{from{transform:scale(1.12)}to{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.hero .bg{animation:none}}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,17,16,.55) 0%,rgba(13,17,16,.35) 35%,rgba(13,17,16,.55) 70%,rgba(13,17,16,.75) 100%)}
+.hero{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:min(610px,calc(100svh - 150px));padding:120px 20px 24px;color:#fff;overflow:hidden;background:#0d1110}
+.hero .bg{position:absolute;inset:0;background:url(/stay-test/assets/hero-09.webp) 38% 55%/cover;transform-origin:50% 60%;animation:drift 14s ease-out both}
+@keyframes drift{from{transform:scale(1.1)}to{transform:scale(1.02)}}
+@media (prefers-reduced-motion:reduce){.hero .bg{animation:none;transform:scale(1.02)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,0) 24%,rgba(0,0,0,0) 45%,rgba(0,0,0,.5) 100%)}
 .hero>*:not(.bg){position:relative;z-index:1}
-.hero .pill{align-self:flex-start;margin:0 0 14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:rgba(20,26,22,.45);color:#d8ecd0}
-.hero .eb{color:rgba(242,237,227,.85)}
-.hero h1{font-size:44px;margin-top:2px;text-shadow:0 2px 24px rgba(0,0,0,.45)}
-.hero h1 em{color:#FFE9D6;font-weight:500}
-.count{display:flex;align-items:baseline;gap:10px;margin:2px 0 14px}
-.count b{font-family:"Urbanist",sans-serif;font-weight:200;font-size:104px;line-height:.85;letter-spacing:-.04em;color:#fff}
-.count span{font-size:16px;line-height:1.3;color:#F2EDE3;text-shadow:0 1px 10px rgba(0,0,0,.6)}
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(242,237,227,.16);border-radius:16px;overflow:hidden;margin-top:18px;box-shadow:inset 0 0 0 1px rgba(242,237,227,.14);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3)}
-.facts div{background:rgba(52,78,56,.28);padding:12px 14px}
-.facts small{color:rgba(242,237,227,.7)}
+.hero .eb{color:rgba(255,255,255,.85);text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.hero h1{font-size:46px;line-height:1;letter-spacing:-.035em;margin-top:10px;color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.hero h1 em{color:#fff;font-weight:500}
+.glass{margin-top:22px;border-radius:28px;padding:18px 20px;background:rgba(255,255,255,.12);backdrop-filter:blur(26px) saturate(1.7);-webkit-backdrop-filter:blur(26px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.12),0 20px 50px rgba(0,0,0,.25)}
+.range{display:flex;align-items:center;justify-content:space-between}
+.range small{display:block;font-size:12px;opacity:.75}
+.range b{font:500 22px/1.15 "Urbanist",sans-serif;letter-spacing:-.01em}
+.range em{font-style:normal;font-size:13px;opacity:.85}
+.range .arrow{flex:1;margin:0 12px;height:1px;background:rgba(255,255,255,.35);position:relative}
+.range .arrow span{position:absolute;left:50%;top:-10px;transform:translateX(-50%);white-space:nowrap;font-size:11px;background:rgba(40,40,40,.3);padding:2px 8px;border-radius:9px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.row2{display:flex;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);font-size:14px}
+.row2 b{font-weight:600}
+@media (prefers-reduced-transparency:reduce){.glass{background:rgba(26,31,27,.92);backdrop-filter:none}}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;background:rgba(143,194,122,.18);color:#cfe8c3;border-radius:99px;padding:5px 11px;margin-bottom:14px}
 .facts small{display:block;font-size:12px;opacity:.7}
 .facts b{font-weight:500}
@@ -86,9 +94,9 @@ details li{margin-bottom:6px}
 .req .arr{margin-left:auto;color:var(--o);font-size:20px}
 .list a{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}
 .list a:after{content:"→";color:var(--o)}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--pine);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:470px;margin:0 auto;border-radius:30px;background:rgba(26,31,27,.84);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 30px rgba(0,0,0,.25);display:flex;justify-content:center;z-index:20}
 nav.tabs div{display:flex;width:100%;max-width:480px}
-nav.tabs a{flex:1;text-align:center;color:rgba(241,237,222,.6);text-decoration:none;font-size:12px;padding:10px 0 12px}
+nav.tabs a{flex:1;text-align:center;color:rgba(241,237,222,.65);text-decoration:none;font-size:11px;padding:9px 0 9px}
 nav.tabs a svg{display:block;margin:0 auto 4px;width:24px;height:24px}
 nav.tabs a[aria-current=page]{color:var(--cream)}
 nav.tabs a[aria-current=page] svg{color:var(--o)}
@@ -123,7 +131,7 @@ nav.tabs a[aria-current=page] svg{color:var(--o)}
 <div class="proto">Prototype for guest testing · sample booking, nothing is sent</div>
 <header class="top">
   <img src="/stay-test/assets/logo.svg" alt="Horizons Sandhills">
-  <span class="off" id="offline"><i></i>Saved on this phone</span>
+  <span class="off" id="offline" title="Saved on this phone, works without signal"><i></i>Saved</span>
 </header>
 
 <!-- 1. FIND MY STAY -->
@@ -148,15 +156,12 @@ nav.tabs a[aria-current=page] svg{color:var(--o)}
 <!-- 2. STAY OVERVIEW -->
 <main class="screen" id="stay">
   <div class="hero">
-    <div class="bg" role="img" aria-label="The Forest Villas lit up among the pines at dusk"></div>
-    <span class="pill">● Confirmed</span>
-    <p class="eb">Your stay at Horizons Sandhills</p>
+    <div class="bg" role="img" aria-label="Sunset over the lake at Horizons Sandhills, a canoe on the shore by the dock"></div>
+    <p class="eb">Your stay · Confirmed</p>
     <h1>See you in <em>7 days,</em> Sam.</h1>
-    <div class="facts">
-      <div><small>Check-in</small><b>Fri Dec 19</b><br><small>from 2 PM</small></div>
-      <div><small>Checkout</small><b>Sun Dec 21</b><br><small>by 12 PM</small></div>
-      <div><small>Your villa</small><b>Forest Villa 3</b><br><small>2 guests</small></div>
-      <div><small>Booking</small><b>DEMO2412</b><br><small>parking A</small></div>
+    <div class="glass">
+      <div class="range"><div><small>Check-in</small><b>Fri, Dec 19</b><br><em>from 2 PM</em></div><span class="arrow"><span>2 nights</span></span><div style="text-align:right"><small>Checkout</small><b>Sun, Dec 21</b><br><em>by 12 PM</em></div></div>
+      <div class="row2"><span><b>Forest Villa 3</b> · 2 guests</span><span>DEMO2412</span></div>
     </div>
   </div>
   <section class="blk">
@@ -344,6 +349,8 @@ function route(){
   if(!localStorage.getItem('shStay')) id='find';
   if(!document.getElementById(id)) id='stay';
   document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('on', s.id===id); });
+  document.body.classList.toggle('stay', id==='stay');
+  document.querySelector('header.top img').src = id==='stay' ? '/stay-test/assets/logo-cream.svg' : '/stay-test/assets/logo.svg';
   document.querySelectorAll('nav.tabs a').forEach(function(a){ a.toggleAttribute('aria-current', a.dataset.tab===id); if(a.dataset.tab===id) a.setAttribute('aria-current','page'); });
   document.querySelector('nav.tabs').style.display = id==='find' ? 'none' : '';
   document.getElementById('offline').style.visibility = id==='find' ? 'hidden' : '';
