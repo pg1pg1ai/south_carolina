@@ -35,12 +35,12 @@ h2{font-size:30px;line-height:1.05;margin-bottom:12px}
 .hero .bg{position:absolute;inset:0;background:url(/stay-test/assets/hero-09.webp) 38% 55%/cover;transform-origin:50% 60%;animation:drift 14s ease-out both}
 @keyframes drift{from{transform:scale(1.1)}to{transform:scale(1.02)}}
 @media (prefers-reduced-motion:reduce){.hero .bg{animation:none;transform:scale(1.02)}}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,0) 24%,rgba(0,0,0,0) 45%,rgba(0,0,0,.5) 100%)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,0) 24%,rgba(0,0,0,0) 40%,rgba(0,0,0,.32) 54%,rgba(0,0,0,.28) 68%,rgba(0,0,0,.22) 80%,rgba(0,0,0,.5) 100%)}
 .hero>*:not(.bg){position:relative;z-index:1}
-.hero .eb{color:rgba(255,255,255,.85);text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.hero .eb{color:#fff;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.4)}
 .hero h1{font-size:46px;line-height:1;letter-spacing:-.035em;margin-top:10px;color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.35)}
 .hero h1 em{color:#fff;font-weight:500}
-.glass{margin-top:22px;border-radius:28px;padding:18px 20px;background:rgba(255,255,255,.12);backdrop-filter:blur(26px) saturate(1.7);-webkit-backdrop-filter:blur(26px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.12),0 20px 50px rgba(0,0,0,.25)}
+.glass{margin-top:22px;border-radius:28px;padding:18px 20px;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04)),rgba(26,31,27,.34);backdrop-filter:blur(28px) saturate(1.5);-webkit-backdrop-filter:blur(28px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.12),0 20px 50px rgba(0,0,0,.25)}
 .range{display:flex;align-items:center;justify-content:space-between}
 .range small{display:block;font-size:12px;opacity:.75}
 .range b{font:500 22px/1.15 "Urbanist",sans-serif;letter-spacing:-.01em}
@@ -49,6 +49,7 @@ h2{font-size:30px;line-height:1.05;margin-bottom:12px}
 .range .arrow span{position:absolute;left:50%;top:-10px;transform:translateX(-50%);white-space:nowrap;font-size:11px;background:rgba(40,40,40,.3);padding:2px 8px;border-radius:9px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .row2{display:flex;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);font-size:14px}
 .row2 b{font-weight:600}
+.row2 .ref{font-size:12px;letter-spacing:.06em;opacity:.6;align-self:center}
 @media (prefers-reduced-transparency:reduce){.glass{background:rgba(26,31,27,.92);backdrop-filter:none}}
 .pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;background:rgba(143,194,122,.18);color:#cfe8c3;border-radius:99px;padding:5px 11px;margin-bottom:14px}
 .facts small{display:block;font-size:12px;opacity:.7}
@@ -161,7 +162,7 @@ nav.tabs a[aria-current=page] svg{color:var(--o)}
     <h1>See you in <em>7 days,</em><br>Sam.</h1>
     <div class="glass">
       <div class="range"><div><small>Check-in</small><b>Fri, Dec 19</b><br><em>from 2 PM</em></div><span class="arrow"><span>2 nights</span></span><div style="text-align:right"><small>Checkout</small><b>Sun, Dec 21</b><br><em>by 12 PM</em></div></div>
-      <div class="row2"><span><b>Forest Villa 3</b> · 2 guests</span><span>DEMO2412</span></div>
+      <div class="row2"><span><b>Forest Villa 3</b> · 2 guests</span><span class="ref">DEMO2412</span></div>
     </div>
   </div>
   <section class="blk">
