@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#1A1F1B">
+<link rel="manifest" href="/stay-test/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/stay-test/assets/app-icon-v3-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sandhills">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Your stay · Horizons Sandhills (prototype)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Urbanist:wght@300;500&display=swap" rel="stylesheet">
@@ -16,6 +22,8 @@ button,input,select{font:inherit;color:inherit}
 a{color:inherit}
 .app{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:110px;position:relative}
 .proto{background:var(--o);color:#fff;font-size:12px;text-align:center;padding:6px 12px;letter-spacing:.02em}
+.proto{padding-top:calc(6px + env(safe-area-inset-top))}
+body.stay header.top{top:calc(28px + env(safe-area-inset-top))}
 header.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 20px;background:var(--pine);color:var(--cream)}
 header.top img{grid-column:2}
 header.top .off{grid-column:3;justify-self:end}
