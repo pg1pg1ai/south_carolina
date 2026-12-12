@@ -65,15 +65,15 @@ const EXPERIENCE_CARDS = [
     headline: 'The ritual the Romans knew. You rediscover it here.',
     body:     "Wood-fired to 194 °F. The sauna sits on the water — heat, then cold, then silence. Step off the dock into the lake. Two thousand years of the same ritual, still unmatched.",
     bodyShort: 'Wood-fired to 194 °F on the water. Heat, cold plunge, silence — the same ritual, two thousand years on.',
-    schedule: 'Open daily · 6 am – 11 pm',
+    schedule: 'Evenings · 5 to 9 pm in winter',
     location: 'Lakeside sauna pavilion',
-    points:   ['Wood-fired, reaches 194 °F in 40 min', 'Cold plunge in the lake, steps away', 'Seats 6 · towels provided', 'No booking needed'],
+    points:   ['Wood-fired, reaches 194 °F in 40 min', 'Cold plunge in the lake, steps away', 'Seats 6 · towels provided', 'Tell the team and we heat it for you'],
     accent:   'it here.',
     facts: [
       { icon: Flame, label: '194°F, wood-fired' },
       { icon: Snowflake, label: 'Cold plunge, lakeside' },
       { icon: Users, label: 'Seats 6' },
-      { icon: Clock, label: 'No booking needed' },
+      { icon: Clock, label: 'Heated on request' },
     ],
   },
   {

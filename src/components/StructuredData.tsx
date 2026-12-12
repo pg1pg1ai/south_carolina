@@ -161,7 +161,7 @@ const faqSchema = {
       name: 'Can I book Horizons Sandhills for a group?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. We welcome family gatherings, friend groups, retreats, corporate groups, celebrations, and other private stays. Unlike smaller stays, group reservations can be booked year-round through our customer service team: +1 (754) 667-9090. To reserve the entire property just for your group, a reservation of 6 forest villas is required.',
+        text: 'Yes. We welcome family gatherings, friend groups, retreats, corporate groups, celebrations, and other private stays. Check live availability for the whole property and send a request on our Private Events page (sandhills.gohorizons.com/events), or call or text +1 (754) 667-9090. To reserve the entire property just for your group, a reservation of 6 Forest Villas is required.',
       },
     },
     {
