@@ -472,7 +472,7 @@ export const guideData = {
   },
 
   rules: [
-    { title: 'Quiet Hours', note: '10 PM to 8 AM. We share the woods with neighbors and wildlife.' },
+    { title: 'Quiet Hours', note: '10 PM to 8 AM for regular stays, so every guest can rest. Groups who book the whole property set their own hours.' },
     { title: 'Indoor Smoking & Vaping', note: 'Not permitted anywhere on the property. $350 fine per violation.' },
     { title: 'Visitors', note: 'Overnight guests are limited to booked occupancy. Our forest villa accommodates up to 4 people. Our guest house accommodates up to 8 people. To bring a child under 5 y.o. into the same residence, choose this fee. Limited to two additional children under 5 y.o. per reservation.' },
     { title: 'Grill', note: 'Please clean the grill after use to avoid a $50 cleaning fee deducted from your deposit.' },

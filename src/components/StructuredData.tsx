@@ -61,7 +61,7 @@ const resort = {
       '@id': `${SITE_URL}/stays/boxble-villa#accommodation`,
       name: 'The Forest Villa',
       description:
-        'Private lakefront villa with king bed, en-suite bathroom, outdoor deck, Marshall speaker, and Weber grill. Six villas spaced so you cannot see your neighbor. Intentionally offline — no Wi-Fi.',
+        'Private lakefront villa with king bed, en-suite bathroom, outdoor deck, Marshall speaker, and Weber grill. Six villas spaced so you cannot see your neighbor. Wi-Fi included.',
       url: `${SITE_URL}/stays/boxble-villa`,
       image: [
         `${SITE_URL}/images/villa/01_Exterior/1.webp`,

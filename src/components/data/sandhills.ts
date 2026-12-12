@@ -113,7 +113,7 @@ export const sandhillsData = {
     { n: '08', title: 'Pine-needle bath salts', note: 'Hand-mixed on property', icon: '/images/Icons/organic.png' },
     { n: '09', title: 'Linens & towels', note: 'European, heavyweight', icon: '/images/Icons/linen.png' },
     { n: '10', title: 'Your personal host', note: 'Someone who genuinely cares is always nearby', icon: '/images/Icons/host.png' },
-    { n: '11', title: 'Starlink Wi-Fi', note: 'In The House & sauna. Forest Villas stay offline — by design', icon: '/images/Icons/wi-fi.png' },
+    { n: '11', title: 'Starlink Wi-Fi', note: 'In every Forest Villa, The House and the sauna', icon: '/images/Icons/wi-fi.png' },
     { n: '12', title: 'Bluetooth speaker', note: 'Every villa & The House', noteEmphasis: 'Marshall', icon: '/images/Icons/speaker.png' },
   ],
   dayScenes: [
