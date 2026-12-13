@@ -95,9 +95,10 @@ function toPage(b: Booking) {
 }
 
 async function sync(req: any, res: any) {
-  const key = process.env.STAY_SYNC_KEY || '';
+  // tolerate a pasted line break or a pasted "x-stay-key:" in front of the value
+  const key = String(process.env.STAY_SYNC_KEY || '').trim().replace(/^x-stay-key:\s*/i, '');
   if (key.length < 24) return res.status(503).json({ error: 'not_configured' });
-  const got = Buffer.from(String(req.headers['x-stay-key'] || ''));
+  const got = Buffer.from(String(req.headers['x-stay-key'] || '').trim());
   const want = Buffer.from(key);
   if (got.length !== want.length || !timingSafeEqual(got, want)) return res.status(401).json({ error: 'auth' });
   let body = req.body;
