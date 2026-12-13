@@ -1,7 +1,7 @@
 /* Stay page: keeps a copy of the page on the phone so it opens without signal. */
-var CACHE = 'stay-live-sh-v1';
+var CACHE = 'stay-live-sh-v2';
 var PAGE = '/stay';
-var CORE = [PAGE, "/stay/manifest.webmanifest", "/stay-test/assets/app-icon-v3-180.png", "/stay-test/assets/app-icon-v3-192.png"].concat(["/stay-test/assets/hero-09.webp", "/stay-test/assets/logo-cream.svg", "/stay-test/assets/logo.svg", "/stay-test/assets/map-crop.webp", "/stay-test/assets/sauna.webp"]);
+var CORE = [PAGE, "/stay/manifest.webmanifest", "/stay-test/assets/app-icon-v3-180.png", "/stay-test/assets/app-icon-v3-192.png"].concat(["/stay-test/assets/hero-09.webp", "/stay-test/assets/calton-script.otf", "/stay-test/assets/logo-cream.svg", "/stay-test/assets/logo.svg", "/stay-test/assets/map-crop.webp", "/stay-test/assets/sauna.webp"]);
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
 });
