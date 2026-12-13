@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1A1F1B">
+<link rel="manifest" href="/stay/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/stay-test/assets/app-icon-v3-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sandhills">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Your stay · Horizons Sandhills</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Urbanist:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{--pine:#1A1F1B;--pine2:#3E4F3A;--cream:#F2EDE3;--paper:#F2EDE3;--sand:#E6DECC;--o:#B05329;--muted:#5A5650;--line:#D9CEB8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--paper);color:var(--pine);font:16px/1.5 "Inter",system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+.app{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:110px;position:relative}
+.proto{background:var(--o);color:#fff;font-size:12px;text-align:center;padding:6px 12px;letter-spacing:.02em}
+.proto{padding-top:calc(6px + env(safe-area-inset-top))}
+body.stay header.top{top:calc(28px + env(safe-area-inset-top))}
+header.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 20px;background:var(--pine);color:var(--cream)}
+header.top img{grid-column:2}
+header.top .off{grid-column:3;justify-self:end}
+.app{position:relative}
+body.stay header.top{position:absolute;left:0;right:0;top:28px;z-index:5;background:transparent}
+body.stay header.top img{height:40px;filter:drop-shadow(0 1px 10px rgba(0,0,0,.45))}
+header.top img{height:34px;display:block}
+.prop{font-size:13px;border:1px solid rgba(241,237,222,.35);border-radius:99px;padding:6px 12px;background:none;color:var(--cream)}
+.off{font-size:12px;color:rgba(241,237,222,.75);display:flex;align-items:center;gap:6px}
+.off i{width:7px;height:7px;border-radius:50%;background:#8fc27a;display:inline-block}
+h1,h2{font-family:"Urbanist",system-ui,sans-serif;font-weight:300;letter-spacing:-.02em;margin:0}
+h1{font-size:40px;line-height:1.02}
+h1 em,h2 em{font-style:normal;font-weight:500;color:var(--o)}
+h2{font-size:30px;line-height:1.05;margin-bottom:12px}
+.eb{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.hero{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:min(156.4vw,750px);padding:120px 20px 24px;color:#fff;overflow:hidden;background:#0d1110}
+.hero .bg{position:absolute;inset:0;background:url(/stay-test/assets/hero-09.webp) 38% 55%/cover;transform-origin:50% 60%;animation:drift 14s ease-out both}
+@keyframes drift{from{transform:scale(1.1)}to{transform:scale(1.02)}}
+@media (prefers-reduced-motion:reduce){.hero .bg{animation:none;transform:scale(1.02)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,0) 24%,rgba(0,0,0,0) 40%,rgba(0,0,0,.32) 54%,rgba(0,0,0,.28) 68%,rgba(0,0,0,.22) 80%,rgba(0,0,0,.5) 100%)}
+.hero>*:not(.bg){position:relative;z-index:1}
+.hero .eb{color:#fff;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.hero h1{font-size:46px;line-height:1;letter-spacing:-.035em;margin-top:10px;color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.hero h1 em{color:#fff;font-weight:500}
+.glass{margin-top:22px;border-radius:28px;padding:18px 20px;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04)),rgba(26,31,27,.34);backdrop-filter:blur(28px) saturate(1.5);-webkit-backdrop-filter:blur(28px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.12),0 20px 50px rgba(0,0,0,.25)}
+.range{display:flex;align-items:center;justify-content:space-between}
+.range small{display:block;font-size:12px;opacity:.75}
+.range b{font:500 22px/1.15 "Urbanist",sans-serif;letter-spacing:-.01em}
+.range em{font-style:normal;font-size:13px;opacity:.85}
+.range .arrow{flex:1;margin:0 12px;height:1px;background:rgba(255,255,255,.35);position:relative}
+.range .arrow span{position:absolute;left:50%;top:-10px;transform:translateX(-50%);white-space:nowrap;font-size:11px;background:rgba(40,40,40,.3);padding:2px 8px;border-radius:9px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.row2{display:flex;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);font-size:14px}
+.row2 b{font-weight:600}
+.row2 .ref{font-size:12px;letter-spacing:.06em;opacity:.6;align-self:center}
+@media (prefers-reduced-transparency:reduce){.glass{background:rgba(26,31,27,.92);backdrop-filter:none}}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;background:rgba(143,194,122,.18);color:#cfe8c3;border-radius:99px;padding:5px 11px;margin-bottom:14px}
+.facts small{display:block;font-size:12px;opacity:.7}
+.facts b{font-weight:500}
+section.blk{padding:24px 20px 6px}
+.hero+section.blk{padding-top:10px}
+.next{padding-top:14px}
+.next .eb{margin-bottom:2px}
+.next>b{display:block;line-height:1.3}
+.next p{margin-top:2px!important;margin-bottom:10px!important}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.next{border-color:var(--o);background:#fbf3ec}
+.next .eb{color:var(--o)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:99px;border:0;padding:0 20px;font-weight:500;cursor:pointer;text-decoration:none;width:100%}
+.btn.o{background:var(--o);color:#fff}
+.btn.g{background:var(--pine);color:var(--cream)}
+.btn.l{background:none;border:1px solid var(--pine)}
+.btn+.btn{margin-top:10px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;min-height:92px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;cursor:pointer}
+.tile{color:var(--pine);text-decoration:none}
+.tile b{font-weight:500;font-size:15px}
+.tile small{color:var(--muted);font-size:13px}
+.ic{width:28px;height:28px;color:var(--o)}
+.big{font-family:"Inst",Georgia,serif;font-size:34px;line-height:1}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:15px;background:var(--sand);border-radius:8px;padding:4px 8px}
+.copy{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font-size:14px;cursor:pointer;white-space:nowrap}
+.times{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.times div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.times small{display:block;color:var(--muted);font-size:12px}
+.times b{font-weight:500}
+.times em{display:block;font-style:normal;font-size:12px;color:var(--o)}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+summary{list-style:none;padding:14px 16px;font-weight:500;cursor:pointer;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--o);font-size:20px;line-height:1}
+details[open] summary:after{content:"\2212"}
+details>div{padding:0 16px 14px;color:#2d3a2c;font-size:15px}
+details ol{margin:0;padding-left:18px}
+details li{margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 14px;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--pine);color:var(--cream);border-color:var(--pine)}
+.req{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;cursor:pointer}
+.req b{display:block;font-weight:500}
+.req small{color:var(--muted);font-size:13px}
+.req .arr{margin-left:auto;color:var(--o);font-size:20px}
+.list a{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.list a:after{content:"→";color:var(--o)}
+nav.tabs{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:470px;margin:0 auto;border-radius:30px;background:rgba(26,31,27,.84);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 30px rgba(0,0,0,.25);display:flex;justify-content:center;z-index:20}
+nav.tabs div{display:flex;width:100%;max-width:480px}
+nav.tabs a{flex:1;text-align:center;color:rgba(241,237,222,.65);text-decoration:none;font-size:11px;padding:9px 0 9px}
+nav.tabs a svg{display:block;margin:0 auto 4px;width:24px;height:24px}
+nav.tabs a[aria-current=page]{color:var(--cream)}
+nav.tabs a[aria-current=page] svg{color:var(--o)}
+.screen{display:none}
+.screen.on{display:block}
+.find{padding:28px 20px}
+.find label{display:block;font-size:14px;margin:16px 0 6px}
+.find input{width:100%;min-height:50px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:#fff;font-size:17px}
+.err{color:#b3261e;font-size:14px;min-height:20px;margin:10px 0 0}
+.hint{font-size:13px;color:var(--muted);margin-top:14px}
+.sheet{position:fixed;inset:0;background:rgba(10,18,10,.5);display:none;align-items:flex-end;justify-content:center;z-index:30}
+.sheet.on{display:flex}
+.sheet>div{background:var(--paper);width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom))}
+.bubble{background:#dcf8c6;border-radius:14px 14px 4px 14px;padding:12px 14px;font-size:15px;white-space:pre-line;margin:12px 0 14px}
+.note{font-size:13px;color:var(--muted);margin-bottom:14px}
+.back{background:none;border:0;padding:0;margin-bottom:14px;color:var(--muted);cursor:pointer;font-size:14px}
+.photo{border-radius:16px;overflow:hidden;margin-bottom:12px}
+.photo img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover}
+
+.map{position:relative;border-radius:16px;overflow:hidden;margin-bottom:12px}
+.map img{width:100%;display:block}
+.pin{position:absolute;transform:translate(-50%,-50%);background:#fff;color:var(--pine);font:600 12px/1 "Inter",sans-serif;border-radius:99px;padding:5px 8px;box-shadow:0 1px 4px rgba(0,0,0,.35);white-space:nowrap}
+.pin.you{background:var(--o);color:#fff}
+.steps{margin:0;padding-left:20px}
+.steps li{margin-bottom:8px}
+.bubble{background:#E6DECC;border-radius:14px 14px 4px 14px}
+.tile{color:var(--pine);text-decoration:none}
+body.live .test-only{display:none!important}
+.proto.off{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="proto" id="protoBar">Prototype for guest testing · sample booking, nothing is sent</div>
+<header class="top">
+  <img src="/stay-test/assets/logo.svg" alt="Horizons Sandhills">
+  <span class="off" id="offline" title="Saved on this phone, works without signal"><i></i>Saved</span>
+</header>
+
+<!-- 1. FIND MY STAY -->
+<main class="screen" id="find">
+  <div class="find">
+    <p class="eb">Your stay</p>
+    <h1>Find your <em>booking.</em></h1>
+    <p style="margin-top:12px">Enter the booking number from your confirmation email and the last name on the booking. Booking.com and Airbnb numbers work too.</p>
+    <form id="findForm" novalidate onsubmit="return false">
+      <label for="fNo">Booking number</label>
+      <input id="fNo" autocomplete="off" autocapitalize="characters" placeholder="10 letters or numbers">
+      <label for="fName">Last name</label>
+      <input id="fName" autocomplete="family-name" placeholder="As on the booking">
+      <p class="err" id="fErr" role="alert"></p>
+      <button class="btn o" type="submit">Show my stay</button>
+    </form>
+    <button class="btn l test-only" style="margin-top:10px" data-sheet="link">Send me a link instead</button>
+    <p class="hint test-only">For this test: booking number <b>DEMO2412</b>, last name <b>Test</b>.</p>
+  </div>
+</main>
+
+<!-- 2. STAY OVERVIEW -->
+<main class="screen" id="stay">
+  <div class="hero">
+    <div class="bg" role="img" aria-label="Sunset over the lake at Horizons Sandhills, a canoe on the shore by the dock"></div>
+    <p class="eb" id="hEb">Your stay · Confirmed</p>
+    <h1 id="hH">See you in <em>7 days,</em><br>Sam.</h1>
+    <div class="glass">
+      <div class="range"><div><small>Check-in</small><b id="ciD">Fri, Dec 19</b><br><em>from 2 PM</em></div><span class="arrow"><span id="nL">2 nights</span></span><div style="text-align:right"><small>Checkout</small><b id="coD">Sun, Dec 21</b><br><em>by 12 PM</em></div></div>
+      <div class="row2"><span id="rowL"><b>Forest Villa 3</b> · 2 guests</span><span class="ref" id="refNo">DEMO2412</span></div>
+    </div>
+  </div>
+  <section class="blk">
+    <div class="card next">
+      <p class="eb">Before you come</p>
+      <b>Tell us when you arrive</b>
+      <p style="margin:6px 0 12px;font-size:15px;color:#2d3a2c">Ekaterina meets you and walks you to your villa.</p>
+      <div class="chips" id="arrChips">
+        <button class="chip" aria-pressed="false">2 to 5 PM</button>
+        <button class="chip" aria-pressed="false">5 to 7 PM</button>
+        <button class="chip" aria-pressed="false">7 to 9 PM</button>
+        <button class="chip" aria-pressed="false">After 9 PM</button>
+      </div>
+      <p class="note" id="arrNote" style="margin:10px 0 0"></p>
+    </div>
+    <div class="card">
+      <p class="eb">Bring with you</p>
+      <ol class="steps">
+        <li><b style="font-weight:500">A physical ID.</b> We check it at check-in and you sign the waiver.</li>
+        <li><b style="font-weight:500">$200 refundable deposit.</b> Back 5 to 10 business days after checkout.</li>
+        <li><b style="font-weight:500">Directions saved offline.</b> Cell service gets weak near the property.</li>
+      </ol>
+    </div>
+    <div class="tiles">
+      <a class="tile" href="#arrive"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span><b>Getting here</b><br><small>Map, parking, keypad</small></span></a>
+      <a class="tile" href="#guide"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 8.8a14 14 0 0 1 19 0M5.6 12.2a9.4 9.4 0 0 1 12.8 0M8.8 15.6a4.8 4.8 0 0 1 6.4 0"/><circle cx="12" cy="19" r="1"/></svg><span><b>Wi-Fi and times</b><br><small>Sauna, lake, quiet hours</small></span></a>
+      <a class="tile" href="#ask"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H9l-5 4z"/></svg><span><b>Ask for something</b><br><small>Sauna, late checkout</small></span></a>
+      <button class="tile" data-sheet="cal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span><b>Add to calendar</b><br><small id="calS">Dec 19 to 21</small></span></button>
+    </div>
+  </section>
+</main>
+
+<!-- 3. ARRIVAL PACK -->
+<main class="screen" id="arrive">
+  <section class="blk">
+    <button class="back" onclick="go('stay')">← Your stay</button>
+    <p class="eb">Getting here</p>
+    <h2>Find your way to <em>Sandhills.</em></h2>
+    <div class="card">
+      <small style="color:var(--muted)">Address</small>
+      <p style="margin:2px 0 10px"><b style="font-weight:500">Horizons Sandhills</b><br>423 Woodmen Rd, Patrick, SC 29584</p>
+      <div class="row"><span class="mono">34.6046, -80.0974</span><button class="copy" data-copy="423 Woodmen Rd, Patrick, SC 29584">Copy address</button></div>
+      <a class="btn g" style="margin-top:14px" href="https://www.google.com/maps/dir/?api=1&amp;destination=423%20Woodmen%20Rd%2C%20Patrick%2C%20SC%2029584" target="_blank" rel="noopener">Directions in Google Maps</a>
+      <p class="note" style="margin:10px 0 0">Start navigation before you leave. Cell service gets weaker as you get close.</p>
+    </div>
+    <div class="map">
+      <img src="/stay-test/assets/map-crop.webp" alt="Aerial map of the arrival area with your parking and villa">
+      <span class="pin you" style="left:43.4%;top:75.1%">P · A</span>
+      <span class="pin you" style="left:51.9%;top:35.3%">Villa 3</span>
+      <span class="pin" style="left:82.6%;top:76.4%">Front desk</span>
+      <span class="pin" style="left:19.1%;top:30.9%">Sauna</span>
+    </div>
+    <div class="times">
+      <div><small>Check-in</small><b>from 2 PM</b></div>
+      <div><small>Park in</small><b>Parking A</b><em>EV chargers here</em></div>
+      <div><small>Door</small><b>4-digit keypad</b><em>code given at check-in</em></div>
+      <div><small>Guest Support, 24/7</small><b><a href="tel:+14245422246">(424) 542-2246</a></b></div>
+    </div>
+    <h2 style="font-size:24px;margin-top:22px">When you arrive</h2>
+    <details open><summary>Step by step</summary><div><ol class="steps"><li>Follow your GPS to 423 Woodmen Rd and turn in at the sign.</li><li>Drive past the gate to Parking A. Cars stay in the parking areas.</li><li>Ekaterina meets you. Use the luggage carts to roll your bags to the villa.</li><li>Open the door with the 4-digit code Ekaterina gives you.</li></ol></div></details>
+    <details><summary>Trouble with the code?</summary><div>Don't force the lock. Wait thirty seconds and try again. Still stuck? Call Guest Support and we'll help right away.</div></details>
+    <details><summary>Driving on the property</summary><div>Guests don't drive on the premises. Please stay off unmarked paths and don't pass the prohibited signs: there is a $200 fine.</div></details>
+  </section>
+</main>
+
+<!-- 4. GUIDE -->
+<main class="screen" id="guide">
+  <section class="blk">
+    <p class="eb">Your villa</p>
+    <h2>Settle into <em>the pines.</em></h2>
+    <div class="card">
+      <small style="color:var(--muted)">Wi-Fi</small>
+      <div class="row" style="margin-top:4px"><div><b style="font-weight:500">Horizons Sandhills Guest</b><br><span class="mono">sandhills</span></div><button class="copy" data-copy="sandhills">Copy password</button></div>
+    </div>
+    <div class="times">
+      <div><small>Check-in</small><b>from 2 PM</b></div>
+      <div><small>Checkout</small><b>by 12 PM</b><em>late on request</em></div>
+      <div><small>Sauna, winter</small><b>5 to 9 PM</b><em>we heat it on request</em></div>
+      <div><small>Quiet hours</small><b>10 PM to 8 AM</b></div>
+      <div><small>Lake gear</small><b>1 hour at a time</b><em>life jackets on</em></div>
+      <div><small>Pool</small><b>closed</b><em>under maintenance</em></div>
+    </div>
+    <h2 style="font-size:24px;margin-top:22px">Good to know</h2>
+    <details><summary>The sauna</summary><div>Wood fired, between the pines. One session is included with your stay: tell us when you'd like it and we'll heat it. Want it to yourselves? A private session is $250 for up to 2 hours.<button class="btn o" style="margin-top:12px" data-req="sauna">Ask to heat the sauna</button></div></details>
+    <details><summary>The lake</summary><div><ol class="steps"><li>Kayaks, paddleboards and water bikes, up to 1 hour at a time.</li><li>Wear a life jacket.</li><li>Put the gear back for the next guests.</li></ol></div></details>
+    <details><summary>In your villa</summary><div>Nespresso machine with capsules (1 per adult per night), tea, Fiji water, a full-size fridge, microwave and kitchenware.</div></details>
+    <details><summary>House rules</summary><div><ol class="steps"><li>No smoking or vaping indoors: $350 fine.</li><li>Clean the grill after use, or a $50 fee comes off the deposit.</li><li>Pets: up to 3 per villa, $50 per stay, on a leash in shared areas.</li><li>Parties need written approval first.</li></ol></div></details>
+    <details><summary>Emergencies</summary><div>For anything life-threatening, call 911. A first aid kit is on the property: ask Ekaterina.</div></details>
+  </section>
+</main>
+
+<!-- 5. REQUESTS -->
+<main class="screen" id="ask">
+  <section class="blk">
+    <p class="eb">Ask for something</p>
+    <h2>Just send <em>a text.</em></h2>
+    <p style="margin:0 0 16px;color:#2d3a2c">Each button opens a text to Ekaterina with your message ready. Change anything before you send.</p>
+    <button class="req" data-req="sauna"><span><b>Heat the sauna</b><small>One session included, 5 to 9 PM</small></span><span class="arr">→</span></button>
+    <button class="req" data-req="late"><span><b>Late checkout</b><small>If free, 10% of the nightly rate</small></span><span class="arr">→</span></button>
+    <button class="req" data-req="private"><span><b>Private sauna session</b><small>$250, up to 2 hours</small></span><span class="arr">→</span></button>
+    <button class="req" data-req="gear"><span><b>Sports gear</b><small>Rackets, balls, games</small></span><span class="arr">→</span></button>
+    <button class="req" data-req="crib"><span><b>Crib and bedding</b><small>For under 3s, free</small></span><span class="arr">→</span></button>
+    <button class="req" data-req="other"><span><b>Something else</b><small>A question, anything</small></span><span class="arr">→</span></button>
+  </section>
+</main>
+
+<!-- 6. CONTACT -->
+<main class="screen" id="contact">
+  <section class="blk">
+    <p class="eb">Contact</p>
+    <h2>Talk to <em>a person.</em></h2>
+    <div class="photo"><img src="/stay-test/assets/sauna.webp" alt="The cedar barrel sauna among the pines"></div>
+    <p style="margin:0 0 12px"><b style="font-weight:500">Guest Support, around the clock</b><br>Ekaterina, your manager on site</p>
+    <button class="btn o" data-req="other">Text Ekaterina</button>
+    <a class="btn l" href="tel:+14245422246">Call (424) 542-2246</a>
+    <p style="margin:22px 0 12px"><b style="font-weight:500">Planning a group or event?</b><br>Our sales team replies within an hour.</p>
+    <button class="btn g" data-sheet="sales">Text (754) 667-9090</button>
+    <h2 style="font-size:24px;margin-top:22px">While you're here</h2>
+    <div class="list">
+      <a href="https://sandhills.gohorizons.com/guide" target="_blank" rel="noopener">Full guest guide and local tips</a>
+      <a href="https://sandhills.gohorizons.com/events" target="_blank" rel="noopener">Book the whole property</a>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="Main"><div>
+  <a href="#stay" data-tab="stay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/></svg>Stay</a>
+  <a href="#arrive" data-tab="arrive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Arrive</a>
+  <a href="#guide" data-tab="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 8h6M8 12h6"/></svg>Guide</a>
+  <a href="#ask" data-tab="ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H9l-5 4z"/></svg>Ask</a>
+  <a href="#contact" data-tab="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Contact</a>
+</div></nav>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div>
+  <p class="eb" id="shE">Text message</p>
+  <h2 id="shT" style="font-size:26px">Your text is ready</h2>
+  <div class="bubble" id="shB"></div>
+  <p class="note" id="shN"></p>
+  <button class="btn o" id="shX">Got it</button>
+</div></div>
+
+<script>
+var MEM={};
+function sget(k){ try{ var v=localStorage.getItem(k); if(v!==null) return v; }catch(e){} return MEM.hasOwnProperty(k)?MEM[k]:null; }
+function sset(k,v){ MEM[k]=String(v); try{ localStorage.setItem(k,v); }catch(e){} }
+function sdel(k){ delete MEM[k]; try{ localStorage.removeItem(k); }catch(e){} }
+var G = {name:'Sam', last:'Test', no:'DEMO2412', cabin:'Forest Villa 3', dates:'Dec 19 to 21'};
+var DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MONS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function pd(s){ var a=s.split('-'); return new Date(Date.UTC(+a[0],+a[1]-1,+a[2])); }
+function iso(d){ return d.toISOString().slice(0,10); }
+function todayISO(){ try{ return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date()); }catch(e){ return iso(new Date()); } }
+function fmtLong(s){ var d=pd(s); return DAYS[d.getUTCDay()]+', '+MONS[d.getUTCMonth()]+' '+d.getUTCDate(); }
+function fmtRange(a,b){ var x=pd(a), y=pd(b); return x.getUTCMonth()===y.getUTCMonth() ? MONS[x.getUTCMonth()]+' '+x.getUTCDate()+' to '+y.getUTCDate() : MONS[x.getUTCMonth()]+' '+x.getUTCDate()+' to '+MONS[y.getUTCMonth()]+' '+y.getUTCDate(); }
+function demoBooking(){ var t=pd(todayISO()); var a=new Date(t.getTime()+7*864e5), b=new Date(t.getTime()+9*864e5);
+  return {demo:true, first:'Sam', last:'Test', no:'DEMO2412', start:iso(a), end:iso(b), nights:2, cabin:'Forest Villa 3', adults:2, children:0, status:'confirmed'}; }
+function capName(s){ return String(s||'').trim().split(/\s+/).map(function(w){ if(w!==w.toLowerCase() && w!==w.toUpperCase()) return w; return w.toLowerCase().replace(/(^|[-'’])(\S)/g,function(m,p,c){return p+c.toUpperCase();}); }).join(' '); }
+var LIVE = location.pathname.replace(/\/+$/,'') === '/stay';
+var PHONE = '+14245422246', SALES = '+17546679090';
+function applyMode(){
+  document.body.classList.toggle('live', LIVE);
+  var showBar = G.demo && (!!sget('shStay') || !LIVE);
+  document.getElementById('protoBar').classList.toggle('off', !showBar);
+}
+function openSMS(num,text){ track('sms',{}); location.href='sms:'+num+'?&body='+encodeURIComponent(text); }
+function downloadICS(){
+  var d=function(s){ return s.replace(/-/g,''); };
+  var lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Horizons//Stay//EN','BEGIN:VEVENT',
+    'UID:'+G.no+'@sandhills.gohorizons.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',
+    'DTSTART;TZID=America/New_York:'+d(G.start)+'T140000','DTEND;TZID=America/New_York:'+d(G.end)+'T120000',
+    'SUMMARY:Horizons Sandhills, booking '+G.no,
+    'LOCATION:Horizons Sandhills\\, 423 Woodmen Rd\\, Patrick\\, SC 29584',
+    'DESCRIPTION:Check-in from 2 PM\\, checkout by 12 PM. Your stay page: https://sandhills.gohorizons.com/stay',
+    'END:VEVENT','END:VCALENDAR'];
+  var a=document.createElement('a'); a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(lines.join('\r\n'));
+  a.download='horizons-sandhills.ics'; document.body.appendChild(a); a.click(); a.remove(); track('cal',{});
+}
+function setBooking(b){
+  G={name:capName(b.first)||'there', last:capName(b.last), no:b.no, cabin:b.cabin||'your villa', dates:fmtRange(b.start,b.end), start:b.start, end:b.end, demo:!!b.demo};
+  var today=todayISO(), dd=Math.round((pd(b.start)-pd(today))/864e5), lead, acc;
+  if(dd>1){ lead='See you in '; acc=dd+' days,'; }
+  else if(dd===1){ lead='See you '; acc='tomorrow,'; }
+  else if(dd===0){ lead='See you '; acc='today,'; }
+  else if(today<b.end){ lead='Welcome to '; acc='Sandhills,'; }
+  else { lead='Thank you for '; acc='staying,'; }
+  hH.textContent=''; hH.appendChild(document.createTextNode(lead)); var em=document.createElement('em'); em.textContent=acc; hH.appendChild(em);
+  hH.appendChild(document.createElement('br')); hH.appendChild(document.createTextNode(G.name+'.'));
+  hEb.textContent = b.status==='checked_in' ? 'Your stay · Checked in' : 'Your stay · Confirmed';
+  ciD.textContent=fmtLong(b.start); coD.textContent=fmtLong(b.end);
+  nL.textContent=b.nights+(b.nights===1?' night':' nights');
+  var g=(b.adults||0)+(b.children||0);
+  rowL.textContent=''; var cb=document.createElement('b'); cb.textContent=b.cabin||'Villa given on arrival'; rowL.appendChild(cb);
+  rowL.appendChild(document.createTextNode(g?' · '+g+(g===1?' guest':' guests'):''));
+  refNo.textContent=b.no; calS.textContent=G.dates;
+  var p=G.cabin==='your villa'?'':' in '+G.cabin;
+  MSG = {
+  late: 'Hi Ekaterina, this is '+G.name+' '+G.last+p+', booking '+G.no+'.\nCould we check out late, at about 2 PM? I understand the fee is 10% of the nightly rate.',
+  sauna: 'Hi Ekaterina, this is '+G.name+p+', booking '+G.no+'.\nCould you heat the sauna for us tonight at about 6 PM?',
+  private: 'Hi Ekaterina, this is '+G.name+p+', booking '+G.no+'.\nIs a private sauna session ($250, up to 2 hours) available during our stay?',
+  gear: 'Hi Ekaterina, this is '+G.name+p+', booking '+G.no+'.\nCould we get rackets and balls for the sports area?',
+  crib: 'Hi Ekaterina, this is '+G.name+p+', booking '+G.no+'.\nWe are traveling with a baby. Could you set up a crib and bedding?',
+  arrival: 'Hi Ekaterina, this is '+G.name+' '+G.last+', booking '+G.no+' ('+G.dates+').\nWe will arrive at about ',
+  other: 'Hi Ekaterina, this is '+G.name+p+', booking '+G.no+'.\n'
+  };
+  SHEETS.cal={e:'Calendar',t:'Added to your calendar',b:'Horizons Sandhills\n'+fmtLong(b.start)+', check-in from 2 PM\nto '+fmtLong(b.end)+', checkout by 12 PM',n:'In the real version your phone asks where to save it.'};
+  applyMode();
+}
+var MSG = {
+  late: 'Hi Ekaterina, this is '+G.name+' '+G.last+' in '+G.cabin+', booking '+G.no+'.\nCould we check out late, at about 2 PM? I understand the fee is 10% of the nightly rate.',
+  sauna: 'Hi Ekaterina, this is '+G.name+' in '+G.cabin+', booking '+G.no+'.\nCould you heat the sauna for us tonight at about 6 PM?',
+  private: 'Hi Ekaterina, this is '+G.name+' in '+G.cabin+', booking '+G.no+'.\nIs a private sauna session ($250, up to 2 hours) available on Saturday evening?',
+  gear: 'Hi Ekaterina, this is '+G.name+' in '+G.cabin+', booking '+G.no+'.\nCould we get rackets and balls for the sports area?',
+  crib: 'Hi Ekaterina, this is '+G.name+' in '+G.cabin+', booking '+G.no+'.\nWe are traveling with a baby. Could you set up a crib and bedding?',
+  arrival: 'Hi Ekaterina, this is '+G.name+' '+G.last+', booking '+G.no+' ('+G.dates+').\nWe will arrive at about ',
+  other: 'Hi Ekaterina, this is '+G.name+' in '+G.cabin+', booking '+G.no+'.\n'
+};
+var SHEETS = {
+  link:{e:'Email',t:'Check your inbox',b:'We have sent a link to the email on your booking. Tap it to open your stay.',n:'In this test no email is sent. Use the test booking number instead.'},
+  cal:{e:'Calendar',t:'Added to your calendar',b:'Horizons Sandhills\nFri Dec 19, check-in from 2 PM\nto Sun Dec 21, checkout by 12 PM',n:'In the real version your phone asks where to save it.'},
+  sales:{e:'Text message',t:'Your text is ready',b:'Hi, I would like to ask about booking Horizons Sandhills for a group.',n:'In the real version this opens a text to +1 (754) 667-9090. In this test nothing is sent.'}
+};
+var sheet = document.getElementById('sheet');
+function openSheet(e,t,b,n){ shE.textContent=e; shT.textContent=t; shB.textContent=b; shN.textContent=n; sheet.classList.add('on'); track('sheet',{type:e}); }
+document.getElementById('shX').onclick=function(){ sheet.classList.remove('on'); };
+sheet.addEventListener('click',function(ev){ if(ev.target===sheet) sheet.classList.remove('on'); });
+document.addEventListener('click',function(ev){
+  var r = ev.target.closest('[data-req]'); if(r && !G.demo){ openSMS(PHONE, MSG[r.dataset.req]); return; }
+  var rs = ev.target.closest('[data-sheet]'); if(rs && !G.demo){
+    if(rs.dataset.sheet==='cal'){ downloadICS(); return; }
+    if(rs.dataset.sheet==='sales'){ openSMS(SALES, SHEETS.sales.b); return; }
+  }
+  if(r){ openSheet('Text message','Your text is ready',MSG[r.dataset.req],'In the real version this opens a text to Ekaterina with this message. In this test nothing is sent.'); return; }
+  var s = ev.target.closest('[data-sheet]'); if(s){ var d=SHEETS[s.dataset.sheet]; openSheet(d.e,d.t,d.b,d.n); return; }
+  var c = ev.target.closest('[data-copy]'); if(c){ try{navigator.clipboard.writeText(c.dataset.copy);}catch(e){} var o=c.textContent; c.textContent='Copied'; setTimeout(function(){c.textContent=o;},1500); track('copy',{what:c.dataset.copy.length>15?'coords':'wifi'}); }
+});
+document.querySelectorAll('#arrChips .chip').forEach(function(ch){ ch.onclick=function(){
+  document.querySelectorAll('#arrChips .chip').forEach(function(x){x.setAttribute('aria-pressed','false');});
+  ch.setAttribute('aria-pressed','true');
+  if(!G.demo){
+    arrNote.textContent='Thanks. Send the text so Ekaterina knows when to expect you.';
+    openSMS(PHONE, 'Hi Ekaterina, this is '+G.name+' '+G.last+', booking '+G.no+' ('+G.dates+').\n'+(ch.textContent==='After 9 PM' ? 'We will arrive after 9 PM, at about ' : 'We plan to arrive between '+ch.textContent.replace(' to ',' and ')+'.'));
+  } else {
+  arrNote.textContent = ch.textContent==='After 9 PM' ? 'Thanks. Ekaterina will be in touch about a late arrival.' : 'Thanks, we will expect you '+ch.textContent+'.';
+  }
+  try{ arrNote.scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){ arrNote.scrollIntoView(); }
+};});
+document.getElementById('findForm').onsubmit=function(ev){
+  ev.preventDefault();
+  var no=fNo.value.toUpperCase().replace(/[^A-Z0-9]/g,''), ln=fName.value.trim().toLowerCase();
+  if(!no||!ln){ fErr.textContent='Enter both the booking number and the last name.'; return; }
+  if(no==='DEMO2412' && ln==='test'){ var dm=demoBooking(); sset('shBooking',JSON.stringify(dm)); setBooking(dm); sset('shStay','1'); fErr.textContent=''; go('stay'); track('found',{demo:1}); return; }
+  var btn=document.querySelector('#findForm button[type=submit]'), lbl=btn.textContent; btn.disabled=true; btn.textContent='Looking up your booking';
+  var done=function(){ btn.disabled=false; btn.textContent=lbl; };
+  fetch('/api/stay?no='+encodeURIComponent(no)+'&last='+encodeURIComponent(fName.value.trim()),{cache:'no-store'})
+  .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ return {s:r.status,j:j}; }); })
+  .then(function(x){ done();
+    if(x.s===200 && x.j.status==='cancelled'){ fErr.textContent='This booking was cancelled. If that is not right, text us at (424) 542-2246.'; track('cancelled',{}); return; }
+    if(x.s===200 && x.j.start){ x.j.last=fName.value.trim(); sset('shBooking',JSON.stringify(x.j)); setBooking(x.j); sset('shStay','1'); fErr.textContent=''; go('stay'); track('found',{}); return; }
+    if(x.s===404){ fErr.textContent='We could not find that booking. Check the confirmation email, or text us at (424) 542-2246.'; track('notfound',{}); return; }
+    if(x.s===429){ fErr.textContent='Too many tries. Wait a few minutes, or text us at (424) 542-2246.'; return; }
+    fErr.textContent='We cannot look up bookings right now. Text us at (424) 542-2246 and we will help.'; track('lookupfail',{s:x.s});
+  }).catch(function(){ done(); fErr.textContent='No connection. Try again when you have signal, or text us at (424) 542-2246.'; });
+};
+// tiny test log: time on each screen, kept on this phone only
+var LOG = []; try{ LOG = JSON.parse(sget('shLog')||'[]'); }catch(e){}
+function track(k,d){ LOG.push({t:Date.now(),k:k,d:d}); sset('shLog',JSON.stringify(LOG.slice(-300))); }
+function go(id){ location.hash=id; }
+function route(){
+  var id=(location.hash||'').slice(1);
+  if(!sget('shStay')) id='find';
+  if(!document.getElementById(id)) id='stay';
+  document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('on', s.id===id); });
+  document.body.classList.toggle('stay', id==='stay');
+  applyMode();
+  document.querySelector('header.top img').src = id==='stay' ? '/stay-test/assets/logo-cream.svg' : '/stay-test/assets/logo.svg';
+  document.querySelectorAll('nav.tabs a').forEach(function(a){ a.toggleAttribute('aria-current', a.dataset.tab===id); if(a.dataset.tab===id) a.setAttribute('aria-current','page'); });
+  document.querySelector('nav.tabs').style.display = id==='find' ? 'none' : '';
+  document.getElementById('offline').style.visibility = id==='find' ? 'hidden' : '';
+  window.scrollTo(0,0); track('screen',{id:id});
+}
+window.addEventListener('hashchange',route);
+if(new URLSearchParams(location.search).has('reset')){ sdel('shStay'); sdel('shLog'); sdel('shBooking'); }
+(function(){ var b=null; try{ b=JSON.parse(sget('shBooking')||'null'); }catch(e){} setBooking(b&&b.start?b:demoBooking()); })();
+if(new URLSearchParams(location.search).has('stay')) sset('shStay','1');
+route();
+if('serviceWorker' in navigator && location.protocol==='https:'){ window.addEventListener('load',function(){ navigator.serviceWorker.register("/stay-sw.js",{scope:"/stay"}).catch(function(){}); }); }
+</script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 /* Stay test: keeps a copy of the page on the phone so it opens without signal. */
-var CACHE = 'stay-test-sh-v5';
+var CACHE = 'stay-test-sh-v6';
 var PAGE = '/stay-test';
 var CORE = [PAGE, "/stay-test/manifest.webmanifest", "/stay-test/assets/app-icon-v3-180.png", "/stay-test/assets/app-icon-v3-192.png"].concat(["/stay-test/assets/hero-09.webp", "/stay-test/assets/logo-cream.svg", "/stay-test/assets/logo.svg", "/stay-test/assets/map-crop.webp", "/stay-test/assets/sauna.webp"]);
 self.addEventListener('install', function (e) {

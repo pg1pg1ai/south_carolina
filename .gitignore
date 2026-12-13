@@ -31,6 +31,7 @@ graphify-out
 !docs/cloudbeds-popup/*.html
 # The guest stay prototype is a hand-written static page served from public/.
 !public/stay-test/*.html
+!public/stay/*.html
 Yagrumo*
 .env
 .env.*

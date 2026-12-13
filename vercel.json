@@ -1,10 +1,27 @@
 {
   "redirects": [
-    { "source": "/preview/:path*", "destination": "/", "permanent": false }
+    {
+      "source": "/preview/:path*",
+      "destination": "/",
+      "permanent": false
+    }
   ],
   "rewrites": [
-    { "source": "/events", "destination": "/events/index.html" },
-    { "source": "/stay-test", "destination": "/stay-test/index.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/events",
+      "destination": "/events/index.html"
+    },
+    {
+      "source": "/stay-test",
+      "destination": "/stay-test/index.html"
+    },
+    {
+      "source": "/stay",
+      "destination": "/stay/index.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }

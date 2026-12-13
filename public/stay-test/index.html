@@ -138,11 +138,13 @@ nav.tabs a[aria-current=page] svg{color:var(--o)}
 .steps li{margin-bottom:8px}
 .bubble{background:#E6DECC;border-radius:14px 14px 4px 14px}
 .tile{color:var(--pine);text-decoration:none}
+body.live .test-only{display:none!important}
+.proto.off{display:none}
 </style>
 </head>
 <body>
 <div class="app">
-<div class="proto">Prototype for guest testing · sample booking, nothing is sent</div>
+<div class="proto" id="protoBar">Prototype for guest testing · sample booking, nothing is sent</div>
 <header class="top">
   <img src="/stay-test/assets/logo.svg" alt="Horizons Sandhills">
   <span class="off" id="offline" title="Saved on this phone, works without signal"><i></i>Saved</span>
@@ -153,17 +155,17 @@ nav.tabs a[aria-current=page] svg{color:var(--o)}
   <div class="find">
     <p class="eb">Your stay</p>
     <h1>Find your <em>booking.</em></h1>
-    <p style="margin-top:12px">Enter the booking number from your confirmation email and the last name on the booking.</p>
+    <p style="margin-top:12px">Enter the booking number from your confirmation email and the last name on the booking. Booking.com and Airbnb numbers work too.</p>
     <form id="findForm" novalidate onsubmit="return false">
       <label for="fNo">Booking number</label>
-      <input id="fNo" autocomplete="off" autocapitalize="characters" placeholder="10 letters and numbers">
+      <input id="fNo" autocomplete="off" autocapitalize="characters" placeholder="10 letters or numbers">
       <label for="fName">Last name</label>
       <input id="fName" autocomplete="family-name" placeholder="As on the booking">
       <p class="err" id="fErr" role="alert"></p>
       <button class="btn o" type="submit">Show my stay</button>
     </form>
-    <button class="btn l" style="margin-top:10px" data-sheet="link">Send me a link instead</button>
-    <p class="hint">For this test: booking number <b>DEMO2412</b>, last name <b>Test</b>.</p>
+    <button class="btn l test-only" style="margin-top:10px" data-sheet="link">Send me a link instead</button>
+    <p class="hint test-only">For this test: booking number <b>DEMO2412</b>, last name <b>Test</b>.</p>
   </div>
 </main>
 
@@ -171,11 +173,11 @@ nav.tabs a[aria-current=page] svg{color:var(--o)}
 <main class="screen" id="stay">
   <div class="hero">
     <div class="bg" role="img" aria-label="Sunset over the lake at Horizons Sandhills, a canoe on the shore by the dock"></div>
-    <p class="eb">Your stay · Confirmed</p>
-    <h1>See you in <em>7 days,</em><br>Sam.</h1>
+    <p class="eb" id="hEb">Your stay · Confirmed</p>
+    <h1 id="hH">See you in <em>7 days,</em><br>Sam.</h1>
     <div class="glass">
-      <div class="range"><div><small>Check-in</small><b>Fri, Dec 19</b><br><em>from 2 PM</em></div><span class="arrow"><span>2 nights</span></span><div style="text-align:right"><small>Checkout</small><b>Sun, Dec 21</b><br><em>by 12 PM</em></div></div>
-      <div class="row2"><span><b>Forest Villa 3</b> · 2 guests</span><span class="ref">DEMO2412</span></div>
+      <div class="range"><div><small>Check-in</small><b id="ciD">Fri, Dec 19</b><br><em>from 2 PM</em></div><span class="arrow"><span id="nL">2 nights</span></span><div style="text-align:right"><small>Checkout</small><b id="coD">Sun, Dec 21</b><br><em>by 12 PM</em></div></div>
+      <div class="row2"><span id="rowL"><b>Forest Villa 3</b> · 2 guests</span><span class="ref" id="refNo">DEMO2412</span></div>
     </div>
   </div>
   <section class="blk">
@@ -203,7 +205,7 @@ nav.tabs a[aria-current=page] svg{color:var(--o)}
       <a class="tile" href="#arrive"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span><b>Getting here</b><br><small>Map, parking, keypad</small></span></a>
       <a class="tile" href="#guide"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 8.8a14 14 0 0 1 19 0M5.6 12.2a9.4 9.4 0 0 1 12.8 0M8.8 15.6a4.8 4.8 0 0 1 6.4 0"/><circle cx="12" cy="19" r="1"/></svg><span><b>Wi-Fi and times</b><br><small>Sauna, lake, quiet hours</small></span></a>
       <a class="tile" href="#ask"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H9l-5 4z"/></svg><span><b>Ask for something</b><br><small>Sauna, late checkout</small></span></a>
-      <button class="tile" data-sheet="cal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span><b>Add to calendar</b><br><small>Dec 19 to 21</small></span></button>
+      <button class="tile" data-sheet="cal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span><b>Add to calendar</b><br><small id="calS">Dec 19 to 21</small></span></button>
     </div>
   </section>
 </main>
@@ -324,6 +326,65 @@ function sget(k){ try{ var v=localStorage.getItem(k); if(v!==null) return v; }ca
 function sset(k,v){ MEM[k]=String(v); try{ localStorage.setItem(k,v); }catch(e){} }
 function sdel(k){ delete MEM[k]; try{ localStorage.removeItem(k); }catch(e){} }
 var G = {name:'Sam', last:'Test', no:'DEMO2412', cabin:'Forest Villa 3', dates:'Dec 19 to 21'};
+var DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MONS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function pd(s){ var a=s.split('-'); return new Date(Date.UTC(+a[0],+a[1]-1,+a[2])); }
+function iso(d){ return d.toISOString().slice(0,10); }
+function todayISO(){ try{ return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date()); }catch(e){ return iso(new Date()); } }
+function fmtLong(s){ var d=pd(s); return DAYS[d.getUTCDay()]+', '+MONS[d.getUTCMonth()]+' '+d.getUTCDate(); }
+function fmtRange(a,b){ var x=pd(a), y=pd(b); return x.getUTCMonth()===y.getUTCMonth() ? MONS[x.getUTCMonth()]+' '+x.getUTCDate()+' to '+y.getUTCDate() : MONS[x.getUTCMonth()]+' '+x.getUTCDate()+' to '+MONS[y.getUTCMonth()]+' '+y.getUTCDate(); }
+function demoBooking(){ var t=pd(todayISO()); var a=new Date(t.getTime()+7*864e5), b=new Date(t.getTime()+9*864e5);
+  return {demo:true, first:'Sam', last:'Test', no:'DEMO2412', start:iso(a), end:iso(b), nights:2, cabin:'Forest Villa 3', adults:2, children:0, status:'confirmed'}; }
+function capName(s){ return String(s||'').trim().split(/\s+/).map(function(w){ if(w!==w.toLowerCase() && w!==w.toUpperCase()) return w; return w.toLowerCase().replace(/(^|[-'’])(\S)/g,function(m,p,c){return p+c.toUpperCase();}); }).join(' '); }
+var LIVE = location.pathname.replace(/\/+$/,'') === '/stay';
+var PHONE = '+14245422246', SALES = '+17546679090';
+function applyMode(){
+  document.body.classList.toggle('live', LIVE);
+  var showBar = G.demo && (!!sget('shStay') || !LIVE);
+  document.getElementById('protoBar').classList.toggle('off', !showBar);
+}
+function openSMS(num,text){ track('sms',{}); location.href='sms:'+num+'?&body='+encodeURIComponent(text); }
+function downloadICS(){
+  var d=function(s){ return s.replace(/-/g,''); };
+  var lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Horizons//Stay//EN','BEGIN:VEVENT',
+    'UID:'+G.no+'@sandhills.gohorizons.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',
+    'DTSTART;TZID=America/New_York:'+d(G.start)+'T140000','DTEND;TZID=America/New_York:'+d(G.end)+'T120000',
+    'SUMMARY:Horizons Sandhills, booking '+G.no,
+    'LOCATION:Horizons Sandhills\\, 423 Woodmen Rd\\, Patrick\\, SC 29584',
+    'DESCRIPTION:Check-in from 2 PM\\, checkout by 12 PM. Your stay page: https://sandhills.gohorizons.com/stay',
+    'END:VEVENT','END:VCALENDAR'];
+  var a=document.createElement('a'); a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(lines.join('\r\n'));
+  a.download='horizons-sandhills.ics'; document.body.appendChild(a); a.click(); a.remove(); track('cal',{});
+}
+function setBooking(b){
+  G={name:capName(b.first)||'there', last:capName(b.last), no:b.no, cabin:b.cabin||'your villa', dates:fmtRange(b.start,b.end), start:b.start, end:b.end, demo:!!b.demo};
+  var today=todayISO(), dd=Math.round((pd(b.start)-pd(today))/864e5), lead, acc;
+  if(dd>1){ lead='See you in '; acc=dd+' days,'; }
+  else if(dd===1){ lead='See you '; acc='tomorrow,'; }
+  else if(dd===0){ lead='See you '; acc='today,'; }
+  else if(today<b.end){ lead='Welcome to '; acc='Sandhills,'; }
+  else { lead='Thank you for '; acc='staying,'; }
+  hH.textContent=''; hH.appendChild(document.createTextNode(lead)); var em=document.createElement('em'); em.textContent=acc; hH.appendChild(em);
+  hH.appendChild(document.createElement('br')); hH.appendChild(document.createTextNode(G.name+'.'));
+  hEb.textContent = b.status==='checked_in' ? 'Your stay · Checked in' : 'Your stay · Confirmed';
+  ciD.textContent=fmtLong(b.start); coD.textContent=fmtLong(b.end);
+  nL.textContent=b.nights+(b.nights===1?' night':' nights');
+  var g=(b.adults||0)+(b.children||0);
+  rowL.textContent=''; var cb=document.createElement('b'); cb.textContent=b.cabin||'Villa given on arrival'; rowL.appendChild(cb);
+  rowL.appendChild(document.createTextNode(g?' · '+g+(g===1?' guest':' guests'):''));
+  refNo.textContent=b.no; calS.textContent=G.dates;
+  var p=G.cabin==='your villa'?'':' in '+G.cabin;
+  MSG = {
+  late: 'Hi Ekaterina, this is '+G.name+' '+G.last+p+', booking '+G.no+'.\nCould we check out late, at about 2 PM? I understand the fee is 10% of the nightly rate.',
+  sauna: 'Hi Ekaterina, this is '+G.name+p+', booking '+G.no+'.\nCould you heat the sauna for us tonight at about 6 PM?',
+  private: 'Hi Ekaterina, this is '+G.name+p+', booking '+G.no+'.\nIs a private sauna session ($250, up to 2 hours) available during our stay?',
+  gear: 'Hi Ekaterina, this is '+G.name+p+', booking '+G.no+'.\nCould we get rackets and balls for the sports area?',
+  crib: 'Hi Ekaterina, this is '+G.name+p+', booking '+G.no+'.\nWe are traveling with a baby. Could you set up a crib and bedding?',
+  arrival: 'Hi Ekaterina, this is '+G.name+' '+G.last+', booking '+G.no+' ('+G.dates+').\nWe will arrive at about ',
+  other: 'Hi Ekaterina, this is '+G.name+p+', booking '+G.no+'.\n'
+  };
+  SHEETS.cal={e:'Calendar',t:'Added to your calendar',b:'Horizons Sandhills\n'+fmtLong(b.start)+', check-in from 2 PM\nto '+fmtLong(b.end)+', checkout by 12 PM',n:'In the real version your phone asks where to save it.'};
+  applyMode();
+}
 var MSG = {
   late: 'Hi Ekaterina, this is '+G.name+' '+G.last+' in '+G.cabin+', booking '+G.no+'.\nCould we check out late, at about 2 PM? I understand the fee is 10% of the nightly rate.',
   sauna: 'Hi Ekaterina, this is '+G.name+' in '+G.cabin+', booking '+G.no+'.\nCould you heat the sauna for us tonight at about 6 PM?',
@@ -343,22 +404,42 @@ function openSheet(e,t,b,n){ shE.textContent=e; shT.textContent=t; shB.textConte
 document.getElementById('shX').onclick=function(){ sheet.classList.remove('on'); };
 sheet.addEventListener('click',function(ev){ if(ev.target===sheet) sheet.classList.remove('on'); });
 document.addEventListener('click',function(ev){
-  var r = ev.target.closest('[data-req]'); if(r){ openSheet('Text message','Your text is ready',MSG[r.dataset.req],'In the real version this opens a text to Ekaterina with this message. In this test nothing is sent.'); return; }
+  var r = ev.target.closest('[data-req]'); if(r && !G.demo){ openSMS(PHONE, MSG[r.dataset.req]); return; }
+  var rs = ev.target.closest('[data-sheet]'); if(rs && !G.demo){
+    if(rs.dataset.sheet==='cal'){ downloadICS(); return; }
+    if(rs.dataset.sheet==='sales'){ openSMS(SALES, SHEETS.sales.b); return; }
+  }
+  if(r){ openSheet('Text message','Your text is ready',MSG[r.dataset.req],'In the real version this opens a text to Ekaterina with this message. In this test nothing is sent.'); return; }
   var s = ev.target.closest('[data-sheet]'); if(s){ var d=SHEETS[s.dataset.sheet]; openSheet(d.e,d.t,d.b,d.n); return; }
   var c = ev.target.closest('[data-copy]'); if(c){ try{navigator.clipboard.writeText(c.dataset.copy);}catch(e){} var o=c.textContent; c.textContent='Copied'; setTimeout(function(){c.textContent=o;},1500); track('copy',{what:c.dataset.copy.length>15?'coords':'wifi'}); }
 });
 document.querySelectorAll('#arrChips .chip').forEach(function(ch){ ch.onclick=function(){
   document.querySelectorAll('#arrChips .chip').forEach(function(x){x.setAttribute('aria-pressed','false');});
   ch.setAttribute('aria-pressed','true');
+  if(!G.demo){
+    arrNote.textContent='Thanks. Send the text so Ekaterina knows when to expect you.';
+    openSMS(PHONE, 'Hi Ekaterina, this is '+G.name+' '+G.last+', booking '+G.no+' ('+G.dates+').\n'+(ch.textContent==='After 9 PM' ? 'We will arrive after 9 PM, at about ' : 'We plan to arrive between '+ch.textContent.replace(' to ',' and ')+'.'));
+  } else {
   arrNote.textContent = ch.textContent==='After 9 PM' ? 'Thanks. Ekaterina will be in touch about a late arrival.' : 'Thanks, we will expect you '+ch.textContent+'.';
+  }
   try{ arrNote.scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){ arrNote.scrollIntoView(); }
 };});
 document.getElementById('findForm').onsubmit=function(ev){
   ev.preventDefault();
-  var no=fNo.value.trim().toUpperCase(), ln=fName.value.trim().toLowerCase();
+  var no=fNo.value.toUpperCase().replace(/[^A-Z0-9]/g,''), ln=fName.value.trim().toLowerCase();
   if(!no||!ln){ fErr.textContent='Enter both the booking number and the last name.'; return; }
-  if(no===G.no && ln===G.last.toLowerCase()){ sset('shStay','1'); fErr.textContent=''; go('stay'); track('found',{}); }
-  else { fErr.textContent='We could not find that booking. Check the confirmation email, or WhatsApp us.'; track('notfound',{}); }
+  if(no==='DEMO2412' && ln==='test'){ var dm=demoBooking(); sset('shBooking',JSON.stringify(dm)); setBooking(dm); sset('shStay','1'); fErr.textContent=''; go('stay'); track('found',{demo:1}); return; }
+  var btn=document.querySelector('#findForm button[type=submit]'), lbl=btn.textContent; btn.disabled=true; btn.textContent='Looking up your booking';
+  var done=function(){ btn.disabled=false; btn.textContent=lbl; };
+  fetch('/api/stay?no='+encodeURIComponent(no)+'&last='+encodeURIComponent(fName.value.trim()),{cache:'no-store'})
+  .then(function(r){ return r.json().catch(function(){return {};}).then(function(j){ return {s:r.status,j:j}; }); })
+  .then(function(x){ done();
+    if(x.s===200 && x.j.status==='cancelled'){ fErr.textContent='This booking was cancelled. If that is not right, text us at (424) 542-2246.'; track('cancelled',{}); return; }
+    if(x.s===200 && x.j.start){ x.j.last=fName.value.trim(); sset('shBooking',JSON.stringify(x.j)); setBooking(x.j); sset('shStay','1'); fErr.textContent=''; go('stay'); track('found',{}); return; }
+    if(x.s===404){ fErr.textContent='We could not find that booking. Check the confirmation email, or text us at (424) 542-2246.'; track('notfound',{}); return; }
+    if(x.s===429){ fErr.textContent='Too many tries. Wait a few minutes, or text us at (424) 542-2246.'; return; }
+    fErr.textContent='We cannot look up bookings right now. Text us at (424) 542-2246 and we will help.'; track('lookupfail',{s:x.s});
+  }).catch(function(){ done(); fErr.textContent='No connection. Try again when you have signal, or text us at (424) 542-2246.'; });
 };
 // tiny test log: time on each screen, kept on this phone only
 var LOG = []; try{ LOG = JSON.parse(sget('shLog')||'[]'); }catch(e){}
@@ -370,6 +451,7 @@ function route(){
   if(!document.getElementById(id)) id='stay';
   document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('on', s.id===id); });
   document.body.classList.toggle('stay', id==='stay');
+  applyMode();
   document.querySelector('header.top img').src = id==='stay' ? '/stay-test/assets/logo-cream.svg' : '/stay-test/assets/logo.svg';
   document.querySelectorAll('nav.tabs a').forEach(function(a){ a.toggleAttribute('aria-current', a.dataset.tab===id); if(a.dataset.tab===id) a.setAttribute('aria-current','page'); });
   document.querySelector('nav.tabs').style.display = id==='find' ? 'none' : '';
@@ -377,7 +459,8 @@ function route(){
   window.scrollTo(0,0); track('screen',{id:id});
 }
 window.addEventListener('hashchange',route);
-if(new URLSearchParams(location.search).has('reset')){ sdel('shStay'); sdel('shLog'); }
+if(new URLSearchParams(location.search).has('reset')){ sdel('shStay'); sdel('shLog'); sdel('shBooking'); }
+(function(){ var b=null; try{ b=JSON.parse(sget('shBooking')||'null'); }catch(e){} setBooking(b&&b.start?b:demoBooking()); })();
 if(new URLSearchParams(location.search).has('stay')) sset('shStay','1');
 route();
 if('serviceWorker' in navigator && location.protocol==='https:'){ window.addEventListener('load',function(){ navigator.serviceWorker.register('/stay-test-sw.js',{scope:'/stay-test'}).catch(function(){}); }); }
