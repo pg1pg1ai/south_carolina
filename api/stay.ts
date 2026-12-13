@@ -64,7 +64,15 @@ function lastNameMatches(guestName: string, last: string) {
 }
 
 function villaLabel(rooms: Room[]) {
-  const names = rooms.map((x) => String(x.roomName || x.roomTypeName || '').trim()).filter(Boolean);
+  // Cloudbeds names rooms like "FOR(1)" with type "Forest Villa" -> "Forest Villa 1";
+  // before a villa is assigned only the type is known -> "Forest Villa"
+  const one = (x: Room) => {
+    const name = String(x.roomName || '').trim(), type = String(x.roomTypeName || '').trim();
+    const m = name.match(/^[A-Za-z]+\s*\((\d+)\)$/);
+    if (m && type) return type + ' ' + m[1];
+    return name || type;
+  };
+  const names = rooms.map(one).filter(Boolean);
   if (names.length <= 1) return names[0] || '';
   return names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
 }
