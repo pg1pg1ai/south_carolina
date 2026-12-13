@@ -366,7 +366,7 @@ function setBooking(b){
   else if(today<b.end){ lead='Welcome to '; acc='Sandhills,'; }
   else { lead='Thank you for '; acc='staying,'; }
   hH.textContent=''; hH.appendChild(document.createTextNode(lead)); var em=document.createElement('em'); em.textContent=acc; hH.appendChild(em);
-  hH.appendChild(document.createElement('br')); var nm=document.createElement('span'); nm.className='nm'; nm.textContent=G.name+'.'; if(G.name.length>13) nm.style.fontSize='54px'; hH.appendChild(nm);
+  hH.appendChild(document.createElement('br')); var nm=document.createElement('span'); if(G.name.length<=13) nm.className='nm'; nm.textContent=G.name+'.'; hH.appendChild(nm); // long names stay in the regular headline font
   hEb.textContent = b.status==='checked_in' ? 'Your stay · Checked in' : 'Your stay · Confirmed';
   ciD.textContent=fmtLong(b.start); coD.textContent=fmtLong(b.end);
   nL.textContent=b.nights+(b.nights===1?' night':' nights');
