@@ -72,6 +72,13 @@ function villaLabel(rooms: Room[]) {
     if (m && type) return type + ' ' + m[1];
     return name || type;
   };
+  // Cloudbeds auto-assigns every booking to FOR(1) and the team picks the real villa on
+  // arrival, so numbers would send guests to the wrong door. Show the type only until the
+  // team assigns real villas in Cloudbeds, then set SHOW_VILLA_NUMBERS=1 in Vercel.
+  if (process.env.SHOW_VILLA_NUMBERS !== '1') {
+    const type = String(rooms[0]?.roomTypeName || '').trim() || 'Forest Villa';
+    return rooms.length > 1 ? rooms.length + ' ' + type + 's' : type;
+  }
   const names = rooms.map(one).filter(Boolean);
   if (names.length <= 1) return names[0] || '';
   return names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
