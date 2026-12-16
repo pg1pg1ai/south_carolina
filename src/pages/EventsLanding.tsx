@@ -9,6 +9,7 @@ import { openBooking } from '../components/data/booking';
 import { checkWholeProperty, iso, parseIso, rangeLabel, type Check, type Option } from '../lib/wholeProperty';
 import GettingHere from '../components/blocks/GettingHere';
 import ConsentCheckbox, { CONSENT_RECORD } from '../components/primitives/ConsentCheckbox';
+import SmsConsentCheckbox, { smsConsentRecord } from '../components/primitives/SmsConsentCheckbox';
 import WhatsAppIcon from '../components/icons/WhatsAppIcon';
 import { guideData } from '../components/data/guide';
 import {
@@ -548,6 +549,7 @@ function PlanForm({ plan, setPlan }: { plan: Plan; setPlan: (p: Plan) => void })
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [consent, setConsent] = useState(false);
+  const [sms, setSms] = useState(false);
   const [err, setErr] = useState(false);
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -557,7 +559,7 @@ function PlanForm({ plan, setPlan }: { plan: Plan; setPlan: (p: Plan) => void })
     setSending(true); setFailed(false);
     const ok = await sendInquiry('event-request', {
       eventType: plan.type, preferredDates: plan.dates, flexibleDates: flex ? 'Yes' : 'No', guests: String(plan.guests),
-      details: plan.note, name: name.trim(), email: email.trim(), phone: phone.trim(), consent: CONSENT_RECORD, page: '/events',
+      details: plan.note, name: name.trim(), email: email.trim(), phone: phone.trim(), consent: CONSENT_RECORD, sms_consent: smsConsentRecord(sms, phone), page: '/events',
     });
     setSending(false);
     if (ok) {
@@ -598,6 +600,7 @@ function PlanForm({ plan, setPlan }: { plan: Plan; setPlan: (p: Plan) => void })
                 <div className="fld"><label htmlFor="ev-email">Email</label><input id="ev-email" className={err && !emailOk ? 'bad' : ''} type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" placeholder="you@example.com" /></div>
                 <div className="fld"><label htmlFor="ev-phone">Phone</label><input id="ev-phone" className={err && !phone.trim() ? 'bad' : ''} type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" placeholder="For a quick call" /></div>
               </div>
+              <SmsConsentCheckbox id="ev-sms" checked={sms} onChange={setSms} />
               <ConsentCheckbox id="ev-consent" checked={consent} onChange={setConsent} err={err} />
               {failed && <p className="ferr">Sorry, that didn't go through. Please try again, or message us on WhatsApp.</p>}
               <button type="submit" className="btn" disabled={sending}>{sending ? 'Sending…' : 'Send My Request'}</button>

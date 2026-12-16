@@ -46,7 +46,7 @@ export default function ConsentCheckbox({
           <a href={PRIVACY_POLICY_PATH} target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 hover:opacity-70">
             Privacy Policy
           </a>
-          {' '}and to Horizons Sandhills contacting me about my request.
+          {' '}and to Horizons Sandhills contacting me about my request by email or phone call.
         </span>
       </label>
       {missing && (

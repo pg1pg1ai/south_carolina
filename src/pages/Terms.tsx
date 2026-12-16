@@ -6,7 +6,7 @@ import BookingModal from '../components/blocks/BookingModal';
 import { PRIVACY_POLICY_PATH } from './PrivacyPolicy';
 
 export const TERMS_PATH = '/terms';
-export const TERMS_UPDATED = 'December 16, 2026';
+export const TERMS_UPDATED = 'December 16, 2026'; // keep in step with ConsentCheckbox.tsx
 
 const CONTACT_EMAIL = 'hi@gohorizons.com';
 const CONTACT_PHONE = '+1 (754) 667-9090';
@@ -133,10 +133,10 @@ export default function Terms() {
 
           <H2 id="sms">5. Text Messages (SMS)</H2>
           <P>
-            <B>Program.</B> Horizons Sandhills sends text messages from <Phone /> about your inquiries and reservations: booking confirmations, arrival and check-in details, updates during your stay, and replies to your questions. If you separately agree to marketing texts, we may also send occasional offers.
+            <B>Program.</B> Horizons Sandhills sends text messages from <Phone /> about your inquiries, reservations and customer support: replies to your questions, booking confirmations, arrival and check-in details, and updates during your stay. We do not send marketing texts. Full details are on our <a href="/sms" className="text-ink underline underline-offset-2 hover:opacity-70">Text Messages (SMS)</a> page.
           </P>
           <P>
-            <B>How you opt in.</B> You agree to receive texts when you give us your mobile number and consent on a booking or inquiry form, or when you text us first. Agreeing to marketing texts is not a condition of any purchase.
+            <B>How you opt in.</B> You agree to receive texts only when you tick the optional SMS checkbox under the phone number field on one of our forms, or when you text us first. The checkbox is never ticked for you, and you can send any form without it. Consent is not a condition of any purchase.
           </P>
           <UL>
             <li>Message frequency varies with your reservation and requests.</li>

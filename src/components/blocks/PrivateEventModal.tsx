@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { sendInquiry } from '../../lib/sendInquiry';
 import ConsentCheckbox, { CONSENT_RECORD } from '../primitives/ConsentCheckbox';
+import SmsConsentCheckbox, { smsConsentRecord } from '../primitives/SmsConsentCheckbox';
 
 /** Fire from any private-hire / corporate CTA to open the inquiry form. */
 export const openPrivateEvent = () => window.dispatchEvent(new CustomEvent('open-private-event'));
@@ -31,6 +32,7 @@ export default function PrivateEventModal() {
   const [guests, setGuests] = useState('');
   const [details, setDetails] = useState('');
   const [consent, setConsent] = useState(false);
+  const [sms, setSms] = useState(false);
   const [done, setDone] = useState(false);
   const [err, setErr] = useState(false);
   const [sending, setSending] = useState(false);
@@ -53,7 +55,7 @@ export default function PrivateEventModal() {
     if (!company || !name || !phone || !email || !consent) { setErr(true); setTimeout(() => setErr(false), 1200); return; }
     setSending(true);
     setSendFailed(false);
-    const ok = await sendInquiry('private-event', { company, name, phone, email, guests, details, consent: CONSENT_RECORD });
+    const ok = await sendInquiry('private-event', { company, name, phone, email, guests, details, consent: CONSENT_RECORD, sms_consent: smsConsentRecord(sms, phone) });
     setSending(false);
     if (ok) { setDone(true); } else { setSendFailed(true); setTimeout(() => setSendFailed(false), 2500); }
   };
@@ -92,6 +94,7 @@ export default function PrivateEventModal() {
                   <Field label="Company / Group" ph="Company or group name" val={company} set={setCompany} err={err && !company} />
                   <Field label="Your name"      ph="First and last"    val={name}    set={setName}    err={err && !name} />
                   <Field label="Phone number"   type="tel" ph="+1 (___) ___-____" val={phone} set={setPhone} err={err && !phone} />
+                  <SmsConsentCheckbox id="private-event-sms" checked={sms} onChange={setSms} />
                   <Field label="Work email"     type="email" ph="you@company.com" val={email} set={setEmail} err={err && !email} />
                   <Field label="Estimated guests" type="number" ph="e.g. 40" val={guests} set={setGuests} />
                   <Field label="Tell us more"   ph="Dates, headcount, what you have in mind…" val={details} set={setDetails} multiline />

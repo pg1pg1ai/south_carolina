@@ -5,6 +5,7 @@ import Button from '../primitives/Button';
 import { openBooking } from '../data/booking';
 import { sendInquiry } from '../../lib/sendInquiry';
 import ConsentCheckbox, { CONSENT_RECORD } from '../primitives/ConsentCheckbox';
+import SmsConsentCheckbox, { smsConsentRecord } from '../primitives/SmsConsentCheckbox';
 
 interface Props {
   sub: string;
@@ -150,6 +151,7 @@ function QuestionModal({ onClose }: { onClose: () => void }) {
   const [email, setEmail]       = useState('');
   const [question, setQuestion] = useState('');
   const [consent, setConsent]   = useState(false);
+  const [smsQ, setSmsQ] = useState(false);
   const [done, setDone]         = useState(false);
   const [err, setErr]           = useState(false);
   const [sending, setSending]   = useState(false);
@@ -159,7 +161,7 @@ function QuestionModal({ onClose }: { onClose: () => void }) {
     if (!name || !phone || !email || !question || !consent) { setErr(true); setTimeout(() => setErr(false), 1200); return; }
     setSending(true);
     setSendFailed(false);
-    const ok = await sendInquiry('question', { name, phone, email, question, consent: CONSENT_RECORD });
+    const ok = await sendInquiry('question', { name, phone, email, question, consent: CONSENT_RECORD, sms_consent: smsConsentRecord(smsQ, phone) });
     setSending(false);
     if (ok) { setDone(true); } else { setSendFailed(true); setTimeout(() => setSendFailed(false), 2500); }
   };
@@ -179,6 +181,7 @@ function QuestionModal({ onClose }: { onClose: () => void }) {
 
             <Field label="Your name"     ph="First name"        val={name}     set={setName}     err={err && !name} />
             <Field label="Phone number"  type="tel" ph="+1 (___) ___-____" val={phone} set={setPhone} err={err && !phone} />
+            <SmsConsentCheckbox id="question-sms" checked={smsQ} onChange={setSmsQ} />
             <Field label="Email address" type="email" ph="you@example.com" val={email} set={setEmail} err={err && !email} />
             <Field label="Your question" ph="What would you like to know?" val={question} set={setQuestion} err={err && !question} multiline />
             <ConsentCheckbox id="question-consent" checked={consent} onChange={setConsent} err={err} />
@@ -202,6 +205,7 @@ function CorpModal({ onClose }: { onClose: () => void }) {
   const [guests, setGuests]     = useState('');
   const [details, setDetails]   = useState('');
   const [consent, setConsent]   = useState(false);
+  const [smsC, setSmsC] = useState(false);
   const [done, setDone]         = useState(false);
   const [err, setErr]           = useState(false);
   const [sending, setSending]   = useState(false);
@@ -211,7 +215,7 @@ function CorpModal({ onClose }: { onClose: () => void }) {
     if (!company || !name || !phone || !email || !consent) { setErr(true); setTimeout(() => setErr(false), 1200); return; }
     setSending(true);
     setSendFailed(false);
-    const ok = await sendInquiry('corporate-quote', { company, name, phone, email, guests, details, consent: CONSENT_RECORD });
+    const ok = await sendInquiry('corporate-quote', { company, name, phone, email, guests, details, consent: CONSENT_RECORD, sms_consent: smsConsentRecord(smsC, phone) });
     setSending(false);
     if (ok) { setDone(true); } else { setSendFailed(true); setTimeout(() => setSendFailed(false), 2500); }
   };
@@ -235,6 +239,7 @@ function CorpModal({ onClose }: { onClose: () => void }) {
             <Field label="Company"        ph="Company name"      val={company} set={setCompany} err={err && !company} />
             <Field label="Your name"      ph="First and last"    val={name}    set={setName}    err={err && !name} />
             <Field label="Phone number"   type="tel" ph="+1 (___) ___-____" val={phone} set={setPhone} err={err && !phone} />
+            <SmsConsentCheckbox id="corporate-sms" checked={smsC} onChange={setSmsC} />
             <Field label="Work email"     type="email" ph="you@company.com" val={email} set={setEmail} err={err && !email} />
             <Field label="Estimated guests" type="number" ph="e.g. 12" val={guests} set={setGuests} />
             <Field label="Tell us more"   ph="Dates, needs, questions…" val={details} set={setDetails} multiline />

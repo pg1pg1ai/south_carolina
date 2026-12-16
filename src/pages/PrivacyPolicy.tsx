@@ -193,7 +193,7 @@ export default function PrivacyPolicy() {
           <H2>7. Your Choices and Rights</H2>
           <UL>
             <li><B>Marketing emails:</B> click “unsubscribe” in any marketing email or contact us. We will still send messages about your reservation.</li>
-            <li><B>Marketing texts:</B> reply STOP to any marketing text, or contact us.</li>
+            <li><B>Text messages:</B> texts are sent only if you opted in. Reply STOP to any text to unsubscribe, or contact us. See our <a href="/sms" className="text-ink underline underline-offset-2 hover:opacity-70">Text Messages (SMS)</a> page.</li>
             <li><B>Access, correction and deletion:</B> you may ask to see, correct or delete the personal information we hold about you. We will respond within 45 days. We may need to verify your identity, and we may keep information the law requires us to keep or that we need for an open reservation or legal claim.</li>
             <li><B>Targeted advertising:</B> see Section 4.</li>
             <li><B>State privacy rights:</B> residents of some states may have additional rights under their state’s law, including the right to use an authorized agent and to appeal our decision on a request. Where those laws apply to us, we will honor them. To appeal, reply to our decision with the subject line “Appeal.”</li>
