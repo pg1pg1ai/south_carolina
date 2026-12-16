@@ -6,7 +6,7 @@ import BookingModal from '../components/blocks/BookingModal';
 import { openPrivacyChoices } from '../lib/privacyChoices';
 
 export const PRIVACY_POLICY_PATH = '/privacy-policy';
-export const PRIVACY_POLICY_UPDATED = 'November 9, 2026';
+export const PRIVACY_POLICY_UPDATED = 'December 15, 2026';
 
 const CONTACT_EMAIL = 'hi@gohorizons.com';
 const CONTACT_PHONE = '+1 (754) 667-9090';
@@ -146,6 +146,7 @@ export default function PrivacyPolicy() {
             <li><B>Business transfers.</B> If our business or property is sold, merged or reorganized, subject to this policy.</li>
           </UL>
           <P>We do not share special-request details or guest health information with advertising partners.</P>
+          <P><B>Text messages.</B> We do not sell or share your mobile number or text messaging consent with third parties or affiliates for their marketing or promotional purposes. Text messaging opt-in data and consent are never shared with third parties, except service providers that send messages on our behalf. Message terms, including how to opt out, are in our <a href="/terms#sms" className="text-ink underline underline-offset-2 hover:opacity-70">Terms and Conditions</a>.</P>
 
           <H2>4. Cookies, Pixels and Advertising</H2>
           <P>Our website and booking pages use these third-party tools, which we manage through Google Tag Manager:</P>

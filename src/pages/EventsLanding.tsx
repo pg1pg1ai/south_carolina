@@ -12,7 +12,7 @@ import ConsentCheckbox, { CONSENT_RECORD } from '../components/primitives/Consen
 import WhatsAppIcon from '../components/icons/WhatsAppIcon';
 import { guideData } from '../components/data/guide';
 import {
-  EVENT_TYPES, MAP_CROP, NIGHTLY_RATE, WEEKEND_RATE, DAY_RATE, DAY_RATE_WEEKEND, DAY_HOURS, DEPOSIT, activities, eventsSeo, facts, faq, formats, hero, included,
+  EVENT_TYPES, MAP_CROP, NIGHTLY_RATE, WEEKEND_RATE, DAY_RATE, DAY_RATE_WEEKEND, DAY_HOURS, GUEST_HOUSE_RATE, INCLUDED_GUESTS, EXTRA_GUEST_FROM, REPLY_HOURS, activities, eventsSeo, facts, faq, formats, hero, included,
   occasions, reviews, spaces, steps, why, type EventType, villaGallery, villaFacts } from '../components/data/events';
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_HREF, CONTACT_WHATSAPP_HREF } from '../lib/contact';
 import { sendInquiry } from '../lib/sendInquiry';
@@ -220,7 +220,7 @@ function FactsAndQuickCheck({ onCheck }: { onCheck: (p: Partial<Plan>) => void }
                 <button type="button" className="btn ghost" onClick={() => toTeam(res.arrive, res.leave)}>Reserve With Our Team</button>
               </div>
               <p className="qcr-n">
-                Booking online: choose 6 Forest Villas, full payment at checkout. Reserving with our team: a {DEPOSIT} deposit, and we add the Guest House, RV spots or a day event.
+                Booking online: choose 6 Forest Villas, full payment at checkout. Our team can add the Guest House (${GUEST_HOUSE_RATE} per night), RV spots or a day event.
                 {g && g > 24 ? ' For more than 24 guests, reserve with our team so we can add the Guest House and RV spots.' : ''}
               </p>
             </div>
@@ -406,6 +406,8 @@ function Estimator({ onRequest }: { onRequest: (p: Partial<Plan>) => void }) {
     : g <= 100 ? `${g - 32} guests stay in RVs on the 16 hookups. We'll connect you with a trusted RV rental vendor.` : `Up to 100 stay overnight; the other ${g - 100} join for the day.`;
   const fit = g <= 30 ? 'The Lounge fits you, and the Event Hall is yours too.' : g <= 70 ? 'The Event Hall seats everyone indoors, with the Lounge for breakouts.'
     : 'Dinner moves outdoors to the fields, with both indoor spaces as the rain plan.';
+  const extra = Math.max(g - INCLUDED_GUESTS, 0);
+  const total = (over ? NIGHTLY_RATE * n + (house ? GUEST_HOUSE_RATE * n : 0) : DAY_RATE) + extra * EXTRA_GUEST_FROM;
   const bars = [['Forest Villas', villas, 24], ['Guest House', house, 8], ['In RVs', rv, 68], ['Day guests', day, 200]] as const;
   return (
     <section className="g" style={{ paddingTop: 0 }} aria-labelledby="ev-est"><div className="w">
@@ -413,7 +415,7 @@ function Estimator({ onRequest }: { onRequest: (p: Partial<Plan>) => void }) {
         <p className="lead">Move the slider to see where everyone sleeps, which spaces fit, and where pricing starts. No forms, no commitment.</p></Rv>
       <Rv className="est">
         <div className="ctl">
-          <p className="mprice" aria-hidden="true">${(over ? NIGHTLY_RATE * n : DAY_RATE).toLocaleString('en-US')} <span>{over ? `· ${n} ${n > 1 ? 'nights' : 'night'}` : '· day event'}</span></p>
+          <p className="mprice" aria-hidden="true">${total.toLocaleString('en-US')} <span>{over ? `· ${n} ${n > 1 ? 'nights' : 'night'}` : '· day event'}</span></p>
           <div className="row"><label htmlFor="ev-g">Guests <output>{g}</output></label>
             <input id="ev-g" type="range" min={10} max={200} step={5} value={g} onChange={(e) => setG(Number(e.target.value))} style={{ ['--p' as string]: `${((g - 10) / 190) * 100}%` }} /></div>
           <div className="row"><div className="lab">Nights</div>{over ? (
@@ -424,10 +426,10 @@ function Estimator({ onRequest }: { onRequest: (p: Partial<Plan>) => void }) {
             <button type="button" className={!over ? 'on' : ''} onClick={() => setOver(false)} aria-pressed={!over}>Day event only</button></div></div>
         </div>
         <div className="out">
-          <span className="k">All-inclusive, starting from</span>
-          <div className="price">${(over ? NIGHTLY_RATE * n : DAY_RATE).toLocaleString('en-US')}<small>{over ? ` for ${n} ${n > 1 ? 'weeknights' : 'weeknight'}` : ` for the day, ${DAY_HOURS}`}</small></div>
+          <span className="k">Starting from</span>
+          <div className="price">${total.toLocaleString('en-US')}<small>{over ? ` for ${n} ${n > 1 ? 'weeknights' : 'weeknight'}` : ` for the day, ${DAY_HOURS}`}</small></div>
           <p className="pnote">{over ? 'Friday and Saturday nights are $' + WEEKEND_RATE.toLocaleString('en-US') + '.' : '$' + DAY_RATE_WEEKEND.toLocaleString('en-US') + ' on a Friday or Saturday.'} Tax is added at checkout.</p>
-          <p className="incl">{over ? 'The whole property: 6 Forest Villas, the Guest House, both indoor spaces, the lake, the grounds and 20+ activities.' : 'Both indoor spaces, the lake, the grounds and 20+ activities. The villas and the Guest House stay closed.'}</p>
+          <p className="incl">{over ? `The whole property for up to ${INCLUDED_GUESTS} guests: 6 Forest Villas, both indoor spaces, the lake, the grounds and 20+ activities.${house ? ` Includes the Guest House at $${GUEST_HOUSE_RATE} a night.` : ''}${extra ? ` Includes ${extra} guests above ${INCLUDED_GUESTS}, from $${EXTRA_GUEST_FROM} each.` : ''}` : `Both indoor spaces, the lake, the grounds and 20+ activities for up to ${INCLUDED_GUESTS} guests. The villas and the Guest House stay closed.${extra ? ` Includes ${extra} guests above ${INCLUDED_GUESTS}, from $${EXTRA_GUEST_FROM} each.` : ''}`}</p>
           <div className="bars">{bars.map(([l, v, max]) => <div className="bar" key={l}><span>{l}</span><span className="t"><i style={{ width: `${(v / max) * 100}%` }} /></span><b>{v}</b></div>)}</div>
           <p className="verdict">{sleep} {fit}</p>
           <button type="button" className="btn" onClick={() => { onRequest({ guests: g, note: over ? `${n} ${n > 1 ? 'nights' : 'night'}, everyone stays overnight.` : `Day event, ${DAY_HOURS}.` }); scrollToPlan(); }}>Request This Event <Arrow /></button>
@@ -497,7 +499,7 @@ function Faq() {
   return (
     <section id="faq" className="g" style={{ paddingTop: 0 }} aria-labelledby="ev-faq"><div className="w faqg">
       <Rv><p className="eb">FAQ for organizers</p><h2 id="ev-faq">Planning Questions, <em>Answered.</em></h2>
-        <p className="lead">Can't find yours? <a href="#plan" onClick={(e) => { e.preventDefault(); scrollToPlan(); }}>Ask the team</a>, they reply within an hour.</p></Rv>
+        <p className="lead">Can't find yours? <a href="#plan" onClick={(e) => { e.preventDefault(); scrollToPlan(); }}>Ask the team</a>, they reply within an hour, {REPLY_HOURS}.</p></Rv>
       <FaqList />
     </div></section>
   );
@@ -568,7 +570,7 @@ function PlanForm({ plan, setPlan }: { plan: Plan; setPlan: (p: Plan) => void })
       <div className="w fg">
         <Rv><p className="eb">Your event</p><h2 id="ev-plan">Let's Plan <em>Your Event.</em></h2>
           <p className="lead" style={{ color: '#d9d0bd' }}>Share a few details and our team will get back to you with availability and a proposal.</p>
-          <ul className="promise"><li><b>1 hr</b>A reply within the hour, by phone or message</li><li><b>1</b>One clear, all-inclusive quote</li><li><b>{DEPOSIT}</b>Deposit to lock in your dates, nothing before that</li></ul></Rv>
+          <ul className="promise"><li><b>1 hr</b>A reply within the hour, {REPLY_HOURS}, by phone or message</li><li><b>1</b>One clear quote for your dates and guests</li><li><b>0</b>Nothing to pay before you approve the quote</li></ul></Rv>
         <div className="fcard">
           {step < 3 && <div className="fsteps"><span className="on">1 · Your event</span><span className={step === 2 ? 'on' : ''}>2 · Your details</span></div>}
           {step === 1 && (
@@ -603,7 +605,7 @@ function PlanForm({ plan, setPlan }: { plan: Plan; setPlan: (p: Plan) => void })
             </form>
           )}
           {step === 3 && (
-            <div className="done" role="status"><div className="ok">✓</div><h3>Request received.</h3><p style={{ color: '#5A5650' }}>Our team will be in touch within the hour.</p></div>
+            <div className="done" role="status"><div className="ok">✓</div><h3>Request received.</h3><p style={{ color: '#5A5650' }}>Our team replies within an hour between 10 AM and 7 PM Eastern. Evening requests get an answer the next morning.</p></div>
           )}
           <div className="alt"><WhatsAppIcon /><span>Prefer to talk it over? <a href={CONTACT_WHATSAPP_HREF} target="_blank" rel="noopener noreferrer">WhatsApp</a> or call <a href={CONTACT_PHONE_HREF} style={{ whiteSpace: 'nowrap' }}>+1 {CONTACT_PHONE_DISPLAY}</a></span></div>
         </div>

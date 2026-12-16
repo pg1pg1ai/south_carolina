@@ -2,10 +2,14 @@ import { useState } from 'react';
 import { PRIVACY_POLICY_PATH, PRIVACY_POLICY_UPDATED } from '../../pages/PrivacyPolicy';
 
 /** Value sent with every form submission once the box is ticked, so each lead email records the consent. */
-export const CONSENT_RECORD = `Agreed to the Privacy Policy (last updated ${PRIVACY_POLICY_UPDATED})`;
+// Kept here rather than imported from pages/Terms so the forms don't pull the Terms page into their bundle.
+const TERMS_PATH = '/terms';
+const TERMS_UPDATED = 'December 16, 2026'; // keep in step with TERMS_UPDATED in pages/Terms.tsx
+
+export const CONSENT_RECORD = `Agreed to the Terms and Conditions (last updated ${TERMS_UPDATED}) and the Privacy Policy (last updated ${PRIVACY_POLICY_UPDATED})`;
 
 /**
- * "I agree to the Privacy Policy" checkbox shared by every lead form.
+ * "I agree to the Terms and Privacy Policy" checkbox shared by every lead form.
  * Forms must not submit until `checked` is true; `err` highlights it after a blocked submit.
  */
 export default function ConsentCheckbox({
@@ -35,6 +39,10 @@ export default function ConsentCheckbox({
         />
         <span>
           I agree to the{' '}
+          <a href={TERMS_PATH} target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 hover:opacity-70">
+            Terms
+          </a>
+          {', the '}
           <a href={PRIVACY_POLICY_PATH} target="_blank" rel="noopener noreferrer" className="text-ink underline underline-offset-2 hover:opacity-70">
             Privacy Policy
           </a>
