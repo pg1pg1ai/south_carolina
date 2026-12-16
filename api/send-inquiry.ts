@@ -22,6 +22,7 @@ const FORM_LABELS: Record<string, string> = {
   'question': 'Website Question',
   'labor-day-offer': 'Labor Day Offer',
   'landing-request': 'Landing Page Request',
+  'sms-opt-in': 'SMS Opt-in Form (/sms)',
 };
 
 function escapeHtml(value: string): string {
@@ -47,8 +48,12 @@ export default async function handler(req: any, res: any) {
   const body = req.body ?? {};
   const { formType, ...fields } = body as { formType?: string; [key: string]: unknown };
 
-  const entries = Object.entries(fields).filter(([, v]) => v !== undefined && v !== '');
-  if (entries.length === 0) {
+  const receivedAt = new Date();
+  const entries = Object.entries({
+    ...fields,
+    received_at: `${receivedAt.toLocaleString('en-US', { timeZone: 'America/New_York', dateStyle: 'medium', timeStyle: 'long' })} (${receivedAt.toISOString()})`,
+  }).filter(([, v]) => v !== undefined && v !== '');
+  if (entries.length <= 1) { // only received_at
     res.status(400).json({ error: 'Empty submission' });
     return;
   }

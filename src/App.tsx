@@ -7,6 +7,7 @@ import BlogIndex from './pages/BlogIndex';
 import ArticlePage from './pages/ArticlePage';
 import PrivacyPolicy, { PRIVACY_POLICY_PATH } from './pages/PrivacyPolicy';
 import Terms, { TERMS_PATH } from './pages/Terms';
+import SmsTerms, { SMS_PATH } from './pages/SmsTerms';
 import { segments } from './components/data/segments';
 import PrivacyChoicesModal from './components/blocks/PrivacyChoicesModal';
 import SegmentLanding from './pages/SegmentLanding';
@@ -23,6 +24,7 @@ export default function App() {
         <Route path="/blog/:slug" element={<ArticlePage />} />
         <Route path={PRIVACY_POLICY_PATH} element={<PrivacyPolicy />} />
         <Route path={TERMS_PATH} element={<Terms />} />
+        <Route path={SMS_PATH} element={<SmsTerms />} />
         <Route path="/events" element={<EventsLanding />} />
         {segments.map((s) => (
           <Route key={s.slug} path={`/${s.slug}`} element={<SegmentLanding segment={s} />} />
