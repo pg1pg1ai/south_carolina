@@ -8,7 +8,7 @@ import { openPrivacyChoices } from '../lib/privacyChoices';
 export const PRIVACY_POLICY_PATH = '/privacy-policy';
 export const PRIVACY_POLICY_UPDATED = 'December 15, 2026';
 
-const CONTACT_EMAIL = 'hi@gohorizons.com';
+const CONTACT_EMAIL = 'hello@gohorizons.com';
 const CONTACT_PHONE = '+1 (754) 667-9090';
 const CONTACT_PHONE_HREF = 'tel:+17546679090';
 

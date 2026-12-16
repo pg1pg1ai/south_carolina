@@ -8,7 +8,7 @@ import { PRIVACY_POLICY_PATH } from './PrivacyPolicy';
 export const TERMS_PATH = '/terms';
 export const TERMS_UPDATED = 'December 16, 2026'; // keep in step with ConsentCheckbox.tsx
 
-const CONTACT_EMAIL = 'hi@gohorizons.com';
+const CONTACT_EMAIL = 'hello@gohorizons.com';
 const CONTACT_PHONE = '+1 (754) 667-9090';
 const CONTACT_PHONE_HREF = 'tel:+17546679090';
 
