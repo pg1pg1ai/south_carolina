@@ -11,7 +11,7 @@ import { sendInquiry } from '../lib/sendInquiry';
 
 /** Dedicated SMS program page, required by the carrier review (10DLC) to show purpose, audience and opt-in. */
 export const SMS_PATH = '/sms';
-export const SMS_UPDATED = 'December 16, 2026';
+export const SMS_UPDATED = 'December 21, 2026';
 
 const CONTACT_EMAIL = 'hello@gohorizons.com';
 const CONTACT_PHONE = '+1 (754) 667-9090';
@@ -156,7 +156,7 @@ export default function SmsTerms() {
 
           <H2 id="opt-in">How you opt in</H2>
           <P>
-            Under the phone number field on our forms there is a separate checkbox for text messages. It is optional and not ticked by default. You can send any form without ticking it. Next to the checkbox it says:
+            Under the phone number field on our forms there is a separate checkbox for text messages. It is optional, unchecked by default and never pre-selected. You can send any form without ticking it. Next to the checkbox it says:
           </P>
           <blockquote className="mb-5 border-l-2 border-ink2/20 pl-4 text-ink2 text-[15px] md:text-base leading-relaxed italic">
             “I agree to receive SMS messages from Horizons Getaways regarding my inquiries, reservations, and customer support. Message frequency varies. Message and data rates may apply. Reply STOP to unsubscribe or HELP for assistance. Consent is not a condition of purchase.”
@@ -164,7 +164,7 @@ export default function SmsTerms() {
           <P>When you tick it, we record the fact of your consent, the date and time, the page and the phone number you entered.</P>
 
           <H2 id="opt-in-form">SMS opt-in form</H2>
-          <P>Leave your mobile number to hear from our team. Ticking the SMS box is optional.</P>
+          <P>Leave your mobile number to hear from our team. The SMS consent checkbox below is optional and unchecked by default (not pre-selected). You can submit the form without ticking it.</P>
           <OptInForm />
 
           <H2>Frequency, cost and opting out</H2>

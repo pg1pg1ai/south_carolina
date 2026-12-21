@@ -206,6 +206,7 @@ export default function BookingModal() {
   const reset = () => { setCheckIn(null); setCheckOut(null); setHover(null); };
   const bookingUrl = valid && checkIn && checkOut ? buildBookingUrl(checkIn, checkOut) : undefined;
 
+  if (typeof document === 'undefined') return null; // build-time prerender (scripts/prerender.mjs) has no DOM
   return createPortal(
     <AnimatePresence>
       {open && (

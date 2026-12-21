@@ -43,6 +43,7 @@ export default function PrivacyChoicesModal() {
     setSaved(true);
   };
 
+  if (typeof document === 'undefined') return null; // build-time prerender (scripts/prerender.mjs) has no DOM
   return createPortal(
     <AnimatePresence>
       {open && (
