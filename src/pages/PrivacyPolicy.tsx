@@ -6,7 +6,7 @@ import BookingModal from '../components/blocks/BookingModal';
 import { openPrivacyChoices } from '../lib/privacyChoices';
 
 export const PRIVACY_POLICY_PATH = '/privacy-policy';
-export const PRIVACY_POLICY_UPDATED = 'December 18, 2026';
+export const PRIVACY_POLICY_UPDATED = 'December 22, 2026';
 
 const CONTACT_EMAIL = 'hello@gohorizons.com';
 const CONTACT_PHONE = '+1 (754) 667-9090';
@@ -128,7 +128,7 @@ export default function PrivacyPolicy() {
             The app has no account and no sign-up. To show your stay, it sends the booking number and last name you type to our server, which looks the booking up in our booking system and sends back only what the app shows: your first name, stay dates, villa, number of guests and booking status. We do not store these lookups. Our hosting provider keeps routine technical request logs for a short time for security.
           </P>
           <P>
-            Your booking is then saved on your phone only. You can remove it at any time in the app (“Not you? Remove this booking”) or by deleting the app. Reminders are scheduled on your phone by iOS, and we do not receive them. If you add your stay to Apple Wallet, our server creates the pass from the same lookup and does not keep a copy. Messages you send from the app go through WhatsApp or your text messages app and are handled as described under “Messages” above. The app has no analytics, no advertising and no tracking, and the cookies and pixels in Section 4 are not used in the app.
+            Your booking is then saved on your phone. You can remove it at any time in the app (“Not your booking? Use another one”) or by deleting the app. Reminders are scheduled on your phone by iOS, and we do not receive them. If you add your stay to Apple Wallet, our server creates the pass from the same lookup and does not keep a copy. Messages you send from the app go through WhatsApp or your text messages app and are handled as described under “Messages” above. If you turn on notifications, the app sends our server a push token (an identifier Apple assigns so we can reach your phone) together with your booking number, and we store it with your first name and stay dates so our team can send you messages about your stay. We delete these records 30 days after checkout, and you can stop notifications at any time in your iPhone settings. The app has no analytics, no advertising and no tracking, and the cookies and pixels in Section 4 are not used in the app.
           </P>
           <P>
             The app also serves guests of Horizons Bakurtsikhe in Kakheti, Georgia, which is operated by Horizons Georgia LLC. Those bookings are looked up on that property’s own server in the same way and are covered by the <a href="https://gohorizons.ge/privacy-policy" className="text-ink underline underline-offset-2 hover:opacity-70">Horizons Bakurtsikhe privacy policy</a>.
